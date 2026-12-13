@@ -13,9 +13,11 @@ function noise(x,y,s){
 }
 const gauss=t=>E(-t*t)
 const sets=[
- ['nuc','mem','cyto'],['wall','chl','vac'],['rod','chain','cluster'],['hair','wall','tissue'],['bud','parent','wall'],['pseudo','food','cyto']
+ ['nuc','mem','cyto'],['wall','chl','vac'],['rod','chain','cluster'],['hair','wall','tissue'],['bud','parent','wall'],['pseudo','food','cyto'],['wall','nuc','vac'],
+ ['barb','barbule','hook'],['face','edge','corner'],['segment','joint','seta'],['shell','paddle','eye','egg','leg','gut','head','spine'],
+ ['cilia','pump','cyto'],['chl','whip','spot','cyto'],['matrix','member','daughter'],['wall','chl','vac']
 ]
-const filters=[[1,.55,.18],[.56,.36,1.08],[.65,1,.46],[.55,.59,.78],[.73,.69,.64],[.58,.57,.64]]
+const filters=[[1,.55,.18],[.56,.36,1.08],[.65,1,.46],[.55,.59,.78],[.73,.69,.64],[.58,.57,.64],[.36,.74,1.43],[.69,.86,1.1],[.29,.74,.92],[.54,.79,1.05],[.6,.7,.95],[.6,.66,.72],[.97,.45,1.34],[1.14,.48,1.2],[1.1,.5,1.28]]
 function generate(type){
  seed=80+type
  let z=new Float32Array(N),mask=new Uint8Array(N),fog=new Float32Array(N),depth=z
@@ -202,6 +204,212 @@ function generate(type){
   }
   specks(560,2)
  }
+ if(type===6){
+  // Onion bulb epidermis. Neighboring cells share a slightly bowed wall.
+  const rows=[-400,-10,207,470,735,1000,1230,1670]
+  const ends=rows.map((_,j)=>j===3?[-700,345,1265,2350]:[-1300,-400+R()*440,533+R()*393,1372+R()*500,2800])
+  function map(x,y){
+   return [x+.158*(y-600)+noise(x,y,245)*51+noise(x,y,52)*6,
+     y-.158*(x-800)+noise(x,y,390)*51+noise(x,y,64)*5+noise(x,y,11)*1.6]
+  }
+  zone(800,600,800,600,(x,y,i,X,Y)=>{
+   let [u,v]=map(X,Y),j=rows.findIndex(edge=>edge>v)-1
+   let dy=min(v-rows[j],rows[j+1]-v),dx=min(...ends[j].map(e=>A(u-e)))
+   let d=min(dx,dy)-max(0,22-dx)*max(0,22-dy)/60
+   let wash=.15+.085*noise(X,Y,184)+.028*noise(X,Y,9)+.035*noise(X,Y,3)
+   let edge=.44*gauss((d-3.1)/2.45)+.18*gauss(d/5)-.08*gauss((d-8)/2)
+   let texture=.08+.21*hiPass(X,Y)+.13*noise(X,Y,6)+.11*noise(X,Y,34)
+   depth[i]=wash+edge+texture*gauss((d-13)/19)+.05*gauss((d-19-6*noise(X,Y,66))/2)
+   mask[i]=d<9?1:d<26?0:3
+  })
+  for(let j=0;j<ends.length-1;j++){
+   let row=ends[j]
+   for(let k=1;k<row.length;k++){
+    let u=mix(row[k-1],row[k],.17+R()*.65)
+    let v=R()<.5?rows[j]+55:rows[j+1]-55
+    if(j===3&&k===2){u=589;v=531}
+    let x=u,y=v
+    for(let n=0;n<5;n++){let [a,b]=map(x,y);x+=u-a;y+=v-b}
+    let a=36+R()*17,b=24+R()*9,t=.16+R()*.55-.28
+    oval(x,y,a,b,t,2,(r,d,X,Y)=>(d>0?.69+.23*noise(X,Y,11)+.34*noise(X,Y,4)+.19*noise(X,Y,2):0)
+     +.35*gauss(d/2.5)+.113*gauss(d/11)-.07*gauss((d+4)/3),.041)
+    oval(x+.22*a,y-.05*b,6,5,t,2,r=>.72*gauss(r))
+   }
+  }
+ }
+ // Tapered strokes with a dark refractive margin.
+ function fibre(fn,r,k,strong=.45,steps=96){
+  const values=new Map()
+  for(let n=0;n<=steps;n++){
+   let [x,y,size=1]=fn(n/steps),a=size*r
+   zone(x,y,a+6,a+6,(dx,dy,i)=>{
+    let d=a-h(dx,dy)
+    if(d>-5&&(!values.has(i)||values.get(i)<d))values.set(i,d)
+   })
+  }
+  for(let [i,d] of values){
+   if(d>-.7&&k)mask[i]=k
+   depth[i]+=(d>0?strong*(.75+.3*R()):0)+strong*.7*gauss(d/1.8)-.05*gauss((d+3)/1.8)
+  }
+ }
+ function line(x,y,a,b,r,k,c=.45,end=.1,bow=0){
+  fibre(t=>[mix(x,a,t),mix(y,b,t)+bow*S(t*Math.PI),mix(1,end,t)],r,k,c,Math.ceil(h(a-x,b-y)/1.4))
+ }
+ if(type===7){
+  // Pennaceous feather. Hooklets along the distal barbules.
+  for(let offset of [-640,0,640]){
+   if(offset)depth=fog
+   else depth=z
+   let mid=x=>685-.16*(x-800)+offset+11*S(x/205)
+   for(let j=-4;j<19;j++)for(let side of [-1,1]){
+    let start=100*j+(side>0?43:0),len=355+35*S(j*4.8)
+    let ray=t=>[start+302*t+16*S(t*3),mid(start)+side*len*t-45*t,1.05-.89*t]
+    fibre(ray,15,2,.56,280)
+    for(let n=0;n<6;n++){
+     let [x,y]=ray(.19+n*.12)
+     if(side<0){
+      fibre(t=>[x+38*S(t*2.35),y+18*t+13*S(t*4.1),1-.76*t],5,3,.78)
+     }else line(x,y,x+27,y+38,2,2,.47)
+    }
+   }
+   fibre(t=>[1600*t,mid(1600*t),1.4-.64*t],43,1,1.05,880)
+   for(let k=0;k<8;k++)fibre(t=>[1600*t,mid(1600*t)+(k-3.5)*7*(1.4-.64*t)+3*S(t*14+k)],1.8,1,.26,880)
+  }
+ }
+ if(type===8){
+  // A tilted square face and smaller fractured halite crystals.
+  function grain(cx,cy,a,t,p){
+   zone(cx,cy,a*1.6,a*1.6,(x,y,i,X,Y)=>{
+    let u=x*C(t)+y*S(t),v=-x*S(t)+y*C(t)
+    let f=noise(X,Y,60)*11+noise(X,Y,8)*3,d=a-max(A(u),A(v))+f
+    if(d< -18)return
+    if(d>0)mask[i]=min(A(u),A(v))>a-24?3:d<16?2:1
+    let layers=0
+    for(let s of [0,14,24,44,55,79])layers+=(.62-.006*s)*gauss((d-s)/3.3)-.12*gauss((d-s-5)/2)
+    let cloudy=.21+.28*noise(X,Y,101)+.16*noise(u+600,v+500,15)+.15*noise(X,Y,4)
+    let salt=.14*gauss((u-v+f)/4)+.083*gauss((u+v+f)/7)
+    depth[i]+=p*((d>0?cloudy+salt+.37*gauss((d-29)/34)+.18*gauss((d-68)/20):0)+layers)
+   })
+  }
+  grain(800,600,263,-.223,1);grain(217,306,153,.22,.85);grain(1398,807,145,.31,.76)
+  grain(1211,68,124,-.32,.68);grain(388,1052,127,.51,1);grain(749,1132,99,.13,.9)
+  for(let j=0;j<320;j++){
+   let x=R()*W,y=R()*H
+   if(mask[(y|0)*W+(x|0)]===1)oval(x,y,1+7*R(),2+R()*3,-.24,0,(r,d)=>.22*gauss(d/2))
+  }
+ }
+ if(type===9){
+  // Shrimp antennal flagellum, annuli and setae.
+  for(let j=-2;j<10;j++){
+   let x=64+174*j,y=625-.235*(x-800),a=104-j*4
+   for(let side of [-1,1])for(let q=0;q<4;q++){
+    let len=95+R()*142, X=x+122+q*7,Y=y+side*(a-15)-32
+    line(X,Y,X+len,Y+side*(148-q*26)-51,5.2-q*.58,3,.56,.05,side*16)
+   }
+   zone(x+87,y-20,152,163,(u,v,i,X,Y)=>{
+    let dy=v+u*.235,dx=u-.19*dy+.00058*dy*dy
+    let d=a+dx*.055-A(dy),w=87-A(dx)
+    if(w<0||d< -8)return
+    mask[i]=w<10?2:1
+    let r=.23+.095*noise(X,Y,13)+.18*noise(X,Y,4)+.09*S(.43*dy+noise(X,Y,48))
+    depth[i]+=(d>0?r+.24*gauss((d-13)/13)+.3*gauss(w/14):0)+.53*gauss(d/3)+.46*gauss((w-6)/2.3)+.32*gauss((w-22)/2)
+   })
+  }
+  line(744,544,941,338,6,3,.87,.15,-24)
+ }
+ if(type===10){
+  // Daphnia in side view, head to the left, dorsal side up.
+  function shell(x,y,a,b,t,k,s){
+   oval(x,y,a,b,t,k,(r,d,X,Y,dx,dy,i)=>{
+    if(k===1&&d>0)mask[i]=1
+    return (d>0?s+.15*noise(X,Y,14)+.13*noise(X,Y,3)+.31*hiPass(X,Y):0)+.39*gauss(d/2.5)+.18*gauss((d-9)/2)-.08*gauss((d+6)/3)
+   },.005)
+  }
+  line(1040,737,1440,1017,37,8,.24,.02,3)
+  shell(880,625,345,245,.49,1,.09)
+  shell(554,454,178,141,-.51,7,.19)
+  for(let j=0;j<4;j++)shell(811+j*65,492+j*26,44,49,.33,4,.17)
+  fibre(t=>[532+507*t,530+245*t-77*S(3*t),.63+.32*S(3*t)],34,6,.47,350)
+  for(let j=0;j<5;j++){
+   let x=648+54*j,y=606+31*j
+   line(x+42,y-52,x-43,y+68,18,5,.33,.32,37)
+   for(let i=0;i<8;i++)line(x,y+i*5,x-58-i*4,y+38+i*5,1.8,5,.44)
+  }
+  line(639,467,444,679,29,2,.42,.55,-6)
+  for(let k=0;k<2;k++){
+   let x=444,y=679
+   for(let j=0;j<3;j++){
+    let X=x-(k?66:34),Y=y+(k?27:69)
+    line(x,y,X,Y,13-j*2,2,.55,.72)
+    for(let q=0;q<3;q++)line(X,Y,X-120+35*q,Y+15+37*q,2,2,.58)
+    x=X;y=Y
+   }
+  }
+  shell(487,424,49,46,.2,3,2.1)
+  for(let j=0;j<19;j++)shell(487+32*C(j*2.4),424+31*S(j*2.4),11,10,0,3,.71)
+ }
+ if(type===11){
+  // Paramecium with short cilia and two contractile vacuoles.
+  for(let j=0;j<228;j++){
+   let t=tau*j/228,x=800+424*C(t),y=600+201*S(t)-.21*(x-800)
+   line(x,y,x+29*C(t)-9,y+33*S(t)-7,1.8,1,.51)
+  }
+  zone(800,600,480,280,(x,y,i,X,Y)=>{
+   let d=(1-h(x/425,(y+x*.21)/202))*220
+   if(d<-7)return
+   if(d>0)mask[i]=3
+   z[i]+=(d>0?.25+.21*noise(X,Y,20)+.23*noise(X,Y,5)+.26*hiPass(X,Y):0)+.5*gauss(d/2)+.18*gauss((d-10)/3)
+  })
+  for(let j=0;j<100;j++){
+   let x=800+R()*703-340,y=600+R()*280-148
+   if(mask[(y|0)*W+(x|0)]===3)oval(x,y,7+R()*14,8+R()*9,2,0,(r,d)=>.24*gauss(d/2))
+  }
+  for(let [x,y] of [[557,649],[1043,545]]){
+   for(let j=0;j<8;j++)line(x,y,x+80*C(j*.79),y+80*S(j*.79),7,2,.14)
+   oval(x,y,41,40,.5,2,(r,d,X,Y,dx,dy,i)=>d>0?.072-z[i]:.32*gauss(d/2))
+  }
+ }
+ if(type===12){
+  oval(795,612,395,147,-.28,4,(r,d,x,y)=>d>0?.35+.14*noise(x,y,8):.42*gauss(d/2))
+  for(let j=0;j<74;j++){
+   let x=800+(R()-.5)*672,y=612+(R()-.5)*203-(x-800)*.28
+   if(mask[(y|0)*W+(x|0)])oval(x,y,12+R()*35,6+R()*7,-.3+R()*.41,1,(r,d,X,Y)=>d>0?.42+.28*noise(X,Y,5):.21*gauss(d/2))
+  }
+  fibre(t=>[1161+310*t,502-248*t-53*S(t*8)],2.8,2,.73,430)
+  oval(1094,488,23,17,-.6,3,(r,d,x,y,u,v,i)=>d>0?1.12-z[i]:.18*gauss(d/2))
+ }
+ if(type===13){
+  // Volvox colony with smaller daughter colonies.
+  function colony(x,y,a,main){
+   oval(x,y,a,a,.1,main?1:3,(r,d,X,Y)=>d>0?.065+.041*noise(X,Y,18)+.21*gauss(d/8):.24*gauss(d/2))
+   let n=main?1400:135
+   for(let j=0;j<n;j++){
+    let t=j*2.39996,r=(a-4)*Q(1-(j/n)**2)
+    oval(x+r*C(t),y+r*S(t),main?5.8:3.7,main?4.7:3.4,t,main?2:3,(f,d)=>.89*gauss(f))
+   }
+  }
+  colony(800,600,352,true)
+  for(let p of [[900,514,86],[636,670,77],[815,766,59],[994,706,56],[688,419,48]])colony(...p,false)
+ }
+ if(type===14){
+  for(let off of [-430,0,430]){
+   depth=off?fog:z
+   zone(800,600+off,800,400,(x,y,i,X,Y)=>{
+    let d=141-A(y+.18*x+noise(X,Y,80)*6)
+    if(d< -9)return
+    let divider=A(((X-.15*y+1100)%545)-272)
+    let w=min(divider,d)
+    mask[i]=w<10?1:3
+    depth[i]+=(d>0?.09+.074*noise(X,Y,22):0)+.43*gauss(w/2.5)+.15*gauss((w-7)/2)
+   })
+   for(let j=-1;j<6;j++){
+    let path=t=>{let u=j*330+t*330;return [u,600+off-.18*(u-800)+107*S(u*tau/330),.72+.35*A(C(u*tau/330))]}
+    fibre(path,16,2,.73,360)
+    for(let n=0;n<12;n++){let [x,y]=path(n/12);oval(x,y,7,6,0,2,(r,d)=>.47*gauss(r))}
+   }
+  }
+ }
+
  depth=z;specks(580)
  function blur(field,n,count=3){
   let a=field,b=new Float32Array(N)
@@ -221,13 +429,14 @@ function generate(type){
  }
  const F=blur(fog,5),Z=blur(z,type===2?2:1,2),D=blur(new Float32Array(Z),4)
  let out=new Uint8ClampedArray(N*3)
- let tint=[[222,235,240],[234,236,205],[244,237,233],[239,237,218],[235,236,227],[237,235,214]][type]
+ let tint=[[222,235,240],[234,236,205],[244,237,233],[239,237,218],[235,236,227],[237,235,214],[251,234,189],[243,239,220],[255,242,238],[242,236,215],[233,237,221],[226,236,225],[239,242,217],[236,242,224],[247,246,214]][type]
  for(let i=0;i<N;i++){
   let x=i%W,y=i/W|0,l=((x-805)**2+(y-573)**2)/970000
   let v=1.046-.135*l-.13*l**3+.061*noise(x,y,532)+.025*noise(x,y,34)+.014*noise(x,y,4)
   let grain=(R()+R()-1)*8
   for(let j=0;j<3;j++){
    let p=i+(1-j),k=Z[p]*1.17-D[p]*.17+F[p]
+   if(type===12 && mask[i]===3)k*=[.21,2.4,1.5][j]
    out[3*i+j]=v*(tint[j]-14)*E(-k*filters[type][j])+14+grain+(R()-.5)*3
   }
  }
@@ -237,4 +446,4 @@ function generate(type){
  fs.writeFileSync('generated/'+type+'.mask',hit)
 }
 fs.mkdirSync('generated',{recursive:true})
-for(let t=0;t<6;t++)generate(t)
+for(let t=0;t<sets.length;t++)generate(t)

@@ -48,11 +48,11 @@ const findings=[
  {cyto:'The grainy material inside the amoeba is cytoplasm. It flows as the amoeba moves, carrying cell structures and food pockets along with it.'}
 ]
 function entry(k){
- if(!scope)return parts[k]
- let row=extras[k]||parts[k]
- return [row[0],row[1],clues[k]||row[2],findings[type][k]||row[3]]
+ const [label,role,hint,whyText]=scope&&extras[k]||parts[k]
+ const name=k==='vac'&&[1,3,6,14].includes(type)?'Permanent vacuole':label
+ return [name,role,customHints[type]?.[k]||(scope&&clues[k])||hint,findings[type]?.[k]||whyText]
 }
-function explanation(k){return scope?entry(k)[3]:why(k)}
+function explanation(k){return scope||type>=11?entry(k)[3]:why(k)}
 function shuffle(values){
  let a=values.slice()
  for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
@@ -85,12 +85,13 @@ function drawField(){
 function scopeTarget(x,y){
  let u=(x-originX)/mag,v=(y-originY)/mag
  if(u<0||u>=1600||v<0||v>=1200)return ''
- let options=slides[type][3].split(' '),at=(x,y)=>options[hitMap.charCodeAt((y>>2)*400+(x>>2))-1]
+ let options=slides[type][3].split(' ').concat(inspectOnly[type]||[])
+ let at=(x,y)=>x>=0&&y>=0&&x<1600&&y<1200?options[hitMap.charCodeAt((y>>2)*400+(x>>2))-1]:null
  let key=at(u,v)
  // A few screen pixels of tolerance for hairline structures and small cells.
  for(let r=1;r<=lo(18,6/mag);r+=2)for(let j=0;j<12;j++){
   let near=at(u+r*C(j*tau/12),v+r*S(j*tau/12))
-  if(near===chosen)return near
+  if(near===chosen||(!chosen&&!key&&near))return near
  }
  return key||''
 }

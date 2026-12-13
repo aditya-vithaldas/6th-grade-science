@@ -57,24 +57,38 @@ body.model canvas{filter:saturate(.6) contrast(.96)}body.model #items{gap:7px}bo
 @media(max-width:420px){.actions .switch button{font-size:13px;padding:4px 7px}.brand svg{display:none}#markers{padding:6px}.meta{max-width:225px}#help{width:28px;height:28px}#focus{width:65px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .brand .menu{display:flex;align-items:center;gap:7px;letter-spacing:0;font-size:16px;text-decoration:none;padding:9px 0}.brand .menu:hover{text-decoration:underline}.brand small{font-weight:600;font-size:18px;color:#153638;letter-spacing:-.3px}
+#picker{display:flex;flex:1;gap:inherit}
+#more{font:inherit;font-weight:550;min-height:44px;background:white;color:#174e48;border:1px solid #a2beba;border-radius:10px;padding:8px;cursor:pointer}
+#more.active,#show{background:var(--teal);color:white;border-color:var(--teal)}
+.tools{display:flex;gap:7px;flex-shrink:0}
+#level{border:none;background:none;text-decoration:underline;color:var(--teal);margin-top:5px;padding:3px}
+.item.answer{cursor:pointer;touch-action:pan-y;padding:10px 12px}
+.item.answer:after{display:none}.item.answer small{display:block;color:#3e565c;font-size:14px;margin-top:3px;font-weight:400}
+.color{display:inline-flex;align-items:center;font-size:12px;gap:4px;color:#425b60;font-weight:500;white-space:nowrap;margin-left:4px}
+.color i{width:12px;height:12px;border:1px solid #142b3844;border-radius:3px}
+@media(min-width:761px){#items{max-height:max(440px,51vh);overflow-y:auto;padding:2px}}
+@media(max-width:1050px){#more{font-size:14px}nav button{padding:7px;font-size:13px}.tools button{padding:6px 9px}}
+@media(max-width:900px){nav{display:grid;grid-template-columns:repeat(3,1fr)}#picker{display:contents}nav button,#more{width:100%;height:38px;min-height:38px;min-width:0;font-size:13px;padding:4px}}
+@media(max-width:600px){.tools{flex-direction:column-reverse;gap:4px}.tools button,#markers{font-size:13px;min-height:30px;padding:4px 8px}#more,nav button{font-size:clamp(10px,3vw,13px)}#more{padding:0}.item.answer small{font-size:13px}}
 </style></head>
 <body><header><div class="wrap"><div class="brand"><a class="menu" href="../" aria-label="Main menu"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg>Menu</a><small>Cell Structure</small></div>
 <div class="actions"><div class="switch"><button id="scope" aria-pressed="true">Microscope</button><button id="model" aria-pressed="false">3D model</button></div><button id="help" aria-label="How to use the lab" title="How to use the lab">?</button></div></div></header>
-<div class="wrap"><nav id="picker" aria-label="Choose a specimen"></nav><main>
+<div class="wrap"><nav aria-label="Choose a specimen"><div id="picker"></div><select id="more" aria-label="Explore ten more specimens"><option disabled value="">10 more specimens</option></select></nav><main>
 <aside><div class="row"><h2 id="task">Identify structures</h2><span id="progress"></span></div><div class="track"><div id="bar"></div></div>
 <div class="switch" id="tabs"><button id="names">Parts</button><button id="roles">Functions</button></div>
-<p id="instruction"></p><div id="items"></div>
+<button id="level" hidden></button><p id="instruction"></p><div id="items"></div>
 <div id="foot"><div class="row"><button id="hint">Hint</button><button id="replay">Start again</button></div><a id="mobileLink" style="display:none" target="_blank" rel="noopener noreferrer">Compare with a real specimen</a></div>
 </aside>
-<section id="stage"><div class="bar"><div><h1 id="title"></h1><p class="meta" id="meta"></p></div><button id="markers">Hide targets</button></div>
+<section id="stage"><div class="bar"><div><h1 id="title"></h1><p class="meta" id="meta"></p></div><div class="tools"><button id="markers">Hide targets</button><button id="show">Show all</button></div></div>
 <div id="space"><canvas id="scene" tabindex="0" aria-label="Specimen viewer"></canvas><svg id="wires" aria-hidden="true"></svg><div id="pins"></div></div>
 <footer><label id="focusRow">Focus<input id="focus" type="range" min="-10" max="10" value="0" aria-label="Fine focus"></label><span id="rotate" hidden>Drag to rotate</span><a id="original" target="_blank" rel="noopener noreferrer">Compare with a real specimen</a><div class="actions"><button id="minus" aria-label="Zoom out"></button><span id="zoom">100%</span><button id="plus" aria-label="Zoom in"></button><button id="reset" title="Reset view" aria-label="Reset view"></button></div></footer>
 <div id="note" role="status" aria-live="polite" hidden></div></section></main></div>
-<dialog id="guide"><button class="close" aria-label="Close"></button><h2>Using the lab</h2><p><b>Microscope</b> shows a simulated field of view. Select “Hide targets” to study the slide first. Adjust focus and zoom, then drag the slide to look around.</p><p>Drag a label to a letter, or tap a label and then its target. Two choices on each slide are extra. Use <b>Hint</b> for a clue. Select a matched label to reread the explanation.</p><p>Choose <b>Functions</b> to match each job. For bacteria, compare shapes and arrangements instead. You can also use Tab and Enter to make a match.</p><p><b>3D model</b> shows a simplified, color-coded cutaway. Drag to turn it. The model includes details that classroom microscopes cannot resolve. Scale and color are illustrative.</p><p>Real specimen links open reference photos on Wikimedia Commons and require internet access.</p><button class="primary" id="resume">Back to the lab</button></dialog>
+<dialog id="guide"><button class="close" aria-label="Close"></button><h2>Using the lab</h2><p><b>Microscope</b> shows a simulated field of view. Select “Hide targets” to study the slide first. Adjust focus and zoom, then drag the slide to look around.</p><p>Tap a structure or a letter to see what it is. <b>Show all</b> opens a colour key with names and functions. Hide the answers to continue with the same score.</p><p>Drag a label to a letter, or tap a label and then its target. Two choices on each slide are extra. Use <b>Hint</b> for a clue. Select a matched label to reread the explanation.</p><p>Choose <b>Functions</b> to match each job. Compare shapes on the bacteria slide and crystal features in salt. You can also use Tab and Enter to make a match.</p><p><b>3D model</b> shows a simplified, colour-coded view. On cell models, start with the class parts or select all parts for a longer exercise. Drag to turn it. The model includes details that classroom microscopes cannot resolve. Scale and color are illustrative.</p><p>Real specimen links open reference photos on Wikimedia Commons and require internet access.</p><button class="primary" id="resume">Back to the lab</button></dialog>
 
-<script src="model.js"></script>
-<script src="lessons.js"></script>
-<script src="masks.js"></script>
-<script src="slides.js"></script>
-<script src="lab.js"></script>
+<script src="model.js?v=15"></script>
+<script src="lessons.js?v=15"></script>
+<script src="masks.js?v=15"></script>
+<script src="slides.js?v=15"></script>
+<script src="specimens.js?v=15"></script>
+<script src="lab.js?v=15"></script>
 </body></html>

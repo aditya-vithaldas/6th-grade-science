@@ -30,8 +30,157 @@ function model(type,quick=false){
   },col)
  }
  function mark(id,x,y,z){key=id;anchors[id]=[x,y,z];labels.push(id)}
- const green=type==1||type==3,bac=type==2,yeast=type==4,amo=type==5,root=type==3,wall=green||bac||yeast
- let w=[1.02,1.02,.92,.78,.85,1][type],h=[.88,.8,.58,.7,.87,.84][type],ofs=bac?-.13:root?-.32:yeast?-.1:0
+ // Comparison specimens use the same depth buffer and part picking as the cutaways.
+ if(type>=7){
+  if(type===7){
+   const spine=x=>.07-.16*x+.04*x*x
+   mark('barb',-.64,spine(-.64),.077)
+   tube(t=>[2*t-1,spine(2*t-1),0,1.15-.54*t],.089,'916347',48,22)
+   const twig=(x,d,t)=>[x+.29*t+.04*t*t,spine(x)+d*.54*t,.04+.08*S(3*t),1-.76*t]
+   mark('barbule',...twig(-.16,1,.75).slice(0,3))
+   for(let j=0;j<14;j++)for(let d of [-1,1]){
+    let x=-.94+j*.13
+    tube(t=>twig(x,d,t),.026,'d4ac75',19)
+   }
+   for(let j=0;j<14;j++)for(let h=3;h<=6;h++){
+    let [x,y,z]=twig(-.94+j*.13,-1,h/7)
+    let curl=t=>[x+.082*t,y+.036*S(t*3.9),z+.02*t,1-.6*t]
+    key='hook';if(j===9&&h===5)mark('hook',...curl(.62).slice(0,3))
+    tube(curl,.012,'82502d',12,8)
+   }
+  }else if(type===8){
+   const r=.51
+   mark('face',-.17,.04,r)
+   for(let d=0;d<3;d++)for(let s of [-1,1]){
+    let base=P.length/3
+    for(let i of [0,1,3,2]){
+     let p=[0,0,0];p[d]=s*r;p[(d+1)%3]=i&1?r:-r;p[(d+2)%3]=i&2?r:-r
+     P.push(...p);K.push(241,169+d*10,154+d*9)
+    }
+    T.push(base,base+1,base+2,base,base+2,base+3);binds.push(key,key)
+   }
+   mark('edge',r,.14,r)
+   for(let a of [-r,r])for(let b of [-r,r]){
+    tube(v=>[r*(2*v-1),a,b],.016,'bb6559',10)
+    tube(v=>[a,r*(2*v-1),b],.016,'bb6559',10)
+    mesh(12,10,(u,v)=>[a+.016*C(u),b+.016*S(u),r*(2*v-1)],'bb6559')
+   }
+   mark('corner',r,-r,r)
+   for(let a of [-r,r])for(let b of [-r,r])for(let c of [-r,r])ball(a,b,c,.036,.036,.036,'823631')
+  }else if(type===9){
+   const line=x=>-.21*x+.065*x*x
+   mark('segment',-.63,line(-.63),.195)
+   for(let j=0;j<8;j++){
+    let x=-1+.25*j
+    tube(v=>[x+.25*v,line(x+.25*v),0,1-.065*j+.05*S(v*3.14)],.2,'d7b58b',14,30)
+   }
+   mark('joint',.25,line(.25),.15)
+   for(let j=0;j<=8;j++){
+    let x=-1+.25*j,r=.206-.013*j
+    ball(x,line(x),0,.033,r,r,'98663e',-.21+.13*x,26)
+   }
+   mark('seta',.452+.256*.42,line(.452)-.111-.168-.043*S(1.26),.045)
+   for(let j=1;j<8;j++)for(let d of [-1,1])for(let h=0;h<3;h++){
+    let x=-1+.25*j-.048
+    tube(v=>[x+(.256+.06*h)*v,line(x)+d*(.171-.012*j+(.4-.09*h)*v+.043*S(v*3)),.045+h*.012,1-.91*v],.015,'674326',21)
+   }
+  }else if(type===10){
+   mark('shell',.634,.205,.135)
+   ball(.16,.06,0,.68,.51,.34,'dbcf9c',.48)
+   key='spine'
+   tube(t=>[.62+.49*t,.34+.34*t,-.04,1-.98*t],.078,'c2ab76')
+   // Cutaway through the carapace, revealing the gut, brood chamber and feeding legs.
+   mark('leg',.083-.092*.65+.035*S(2.6),.114+.235*.65,.314)
+   for(let j=0;j<5;j++){
+    let x=-.133+.108*j,y=.04+j*.037
+    tube(t=>[x-.092*t+.035*S(4*t),y+.235*t,.314,1-.66*t],.034,'ba945c',20)
+    for(let b=1;b<6;b++){
+     let t=b/6
+     tube(v=>[x-.092*t+.035*S(4*t)-.096*v,y+.235*t+.05*v,.318,1-.7*v],.007,'ac864e',6)
+    }
+   }
+   mark('gut',-.159,-.059,.341)
+   tube(t=>[-.462+.963*t,-.084+.44*t*t,.262+.106*S(3.35*t)],.051,'775333',48,16)
+   mark('egg',.277,-.108,.372)
+   for(let j=0;j<4;j++)ball(.029+.124*j,-.215+.053*j,.286,.079,.087,.088,'e6b35a',-.36)
+   key='head'
+   ball(-.485,-.223,.01,.342,.31,.255,'e0d9b6',-.3)
+   mark('eye',-.61,-.23,.265)
+   ball(-.61,-.23,.236,.1,.1,.078,'352820')
+   ball(-.627,-.25,.305,.04,.04,.018,'665333')
+   mark('paddle',-.696,.154,.195)
+   for(let z of [-.24,.195]){
+    tube(t=>[-.39-.31*t,-.175+.33*t,z,1.1-.44*t],.059,'b68b53')
+    for(let h of [0,1]){
+     let x=t=>-.7-(h?.11:.41)*t,y=t=>.155+(h?.46:.19)*t
+     tube(t=>[x(t),y(t),z,1-.76*t],.032,'99703c')
+     for(let j=1;j<6;j++)tube(t=>[x(j/6)-.12*t,y(j/6)+.072*t,z,1-.8*t],.009,'81502d',6)
+    }
+   }
+  }else if(type===11){
+   mark('cyto',.36,.115,.22)
+   ball(0,0,0,.98,.478,.29,'c0d8c6',-.22)
+   for(let j=0;j<78;j++){
+    let a=rand()*tau,r=Q(rand())*.93,x=.98*C(a)*r,y=.478*S(a)*r
+    ball(x*C(.22)+y*S(.22),y*C(.22)-x*S(.22),.29*Q(1-r*r),.022,.021,.015,'99b5a2',0,10)
+   }
+   let angle=95*tau/130,cx=1.026*C(angle)-.055*.25,cy=.5285*S(angle)
+   mark('cilia',cx*C(.22)+cy*S(.22),cy*C(.22)-cx*S(.22),.014*S(angle*7))
+   for(let j=0;j<130;j++){
+    let a=j*tau/130
+    tube(v=>{let x=(.95+v*.152)*C(a)-.055*v*v,y=(.466+v*.125)*S(a)
+     return [x*C(.22)+y*S(.22),y*C(.22)-x*S(.22),.014*S(a*7),1-.61*v]},.009,'497872',9,7)
+   }
+   mark('pump',-.52,.11,.286)
+   for(let s of [-1,1]){
+    ball(.52*s,-.11*s,.234,.128,.125,.061,'80cbed')
+    for(let j=0;j<8;j++)tube(v=>[.52*s+(.11+.08*v)*C(j*tau/8),-.11*s+(.11+.08*v)*S(j*tau/8),.238-v*.016,1-.8*v],.018,'83d4e5',7)
+   }
+  }else if(type===12){
+   key='cyto'
+   ball(-.2,.08,0,.87,.351,.23,'bada85',-.29)
+   mark('chl',-.45,.2,.22)
+   for(let j=-3;j<=3;j++)for(let h=-1;h<=1;h++){
+    let x=.202*j,y=h*.17*Q(1-(x/.8)**2)
+    ball(-.2+x*C(.29)+y*S(.29),.08+y*C(.29)-x*S(.29),.225*Q(1-(x/.87)**2-(y/.351)**2),.098,.041,.045,'408c39',-.3+.22*S(j+h),24)
+   }
+   mark('spot',.421,-.18,.18)
+   ball(.421,-.18,.16,.069,.056,.046,'d24822')
+   mark('whip',.86,-.36-.085*S(3.5),.07+.088*S(3))
+   tube(v=>[.565+.59*v,-.145-.43*v-.085*S(7*v),.07+.088*S(6*v),1-.68*v],.019,'46762b',72)
+  }else if(type===13){
+   // Cut away the front of the sphere to expose the daughter colonies.
+   mark('matrix',.453,.184,.015)
+   ball(0,0,0,.723,.723,.022,'d4e6ab')
+   mark('member',0,-.696,.15)
+   for(let j=0;j<390;j++){
+    let z=-1+1.35*j/389,r=.727*Q(1-z*z),a=j*2.39996
+    ball(r*C(a),r*S(a),.727*z,.036,.036,.036,'338a43',0,10)
+   }
+   mark('daughter',-.31,.14,.35)
+   for(let [x,y,r] of [[-.31,.14,.183],[.21,-.19,.224],[-.24,-.31,.102],[.24,.25,.123]]){
+    ball(x,y,r,r,r,r,'73b459')
+    for(let i=0;i<60;i++){
+     let z=i/60,d=r*Q(1-z*z)
+     ball(x+d*C(i*2.4),y+d*S(i*2.4),r+r*z,.02,.02,.02,'47862a',0,10)
+    }
+   }
+  }else if(type===14){
+   mark('vac',.31,-.08,.207)
+   tube(t=>[2*t-1,0,0],.226,'a4dbe3',36,44)
+   mark('chl',-.25,.29,0)
+   tube(t=>[2*t-1,.279*C(2*t*tau+Math.PI/2),.279*S(2*t*tau+Math.PI/2)],.052,'369538',148,18)
+   mark('wall',0,-.34,0)
+   for(let x of [-1,0,1]){
+    mesh(64,14,(u,v)=>[x+.028*C(v*tau),(.34+.018*S(v*tau))*C(u),(.34+.018*S(v*tau))*S(u)],'8fc666')
+   }
+   for(let d of [-1,1])tube(t=>[2*t-1,.34*d,0],.022,'8fc666')
+  }
+  return geometry()
+ }
+
+ const onion=type===6,green=onion||type==1||type==3,bac=type==2,yeast=type==4,amo=type==5,root=type==3,wall=green||bac||yeast
+ let w=[1.02,1.02,.92,.78,.85,1,1.12][type],h=[.88,.8,.58,.7,.87,.84,.603][type],ofs=bac?-.13:root?-.32:yeast?-.1:0
  function edge(u,k=1){
   let f=1+.026*S(3*u+.2)+.018*C(5*u)+.01*S(7*u)
   if(amo) f=1+.12*S(5*u)+.09*C(3*u)-.062*S(8*u)
@@ -41,20 +190,22 @@ function model(type,quick=false){
   return [ofs+x*k,y*k]
  }
  let membrane=green?'48b592':bac?'16b3bf':yeast?'da8540':amo?'588ee8':'ff8078',rim=green?'92db60':bac?'58dfd8':yeast?'ffbc60':amo?'a6ddff':'ffada0',fluid=green?'daef94':bac?'9ff2e1':yeast?'ffe39e':amo?'bfecff':'ffce9d'
+ if(onion){rim='dcb06c';membrane='aa7043';fluid='f7e2af'}
  function body(scale,col,deep){
   mesh(184,76,(u,v)=>[...edge(u,scale*(1-S(v*1.57)**3)**.36),.012-deep*S(v*1.57),1-.29*v],col)
  }
  function border(k,r,z,col){
   mesh(184,22,(u,v)=>[...edge(u,k+r*C(v*tau)),z+r*S(v*tau),.95+.08*S(v*tau)],col)
  }
+ key=wall?'wall':'mem'
  body(1,wall?rim:membrane,.565)
  if(wall){
   mark('wall',...edge(2.42,.98),.06);border(.965,.054,.007,rim)
-  border(.918,.023,.02,green?'6fba46':bac?'279ca6':'da8847')
+  border(.918,.023,.02,onion?'ad784a':green?'6fba46':bac?'279ca6':'da8847')
  }
  let mk=wall?.876:.973,inner=mk-.04
  mark('mem',...edge(root?-1.41:wall?-2.01:2.55,mk),.066)
- border(mk,.046,.026,membrane);border(mk-.026,.019,.058,wall?green?'8bdfb8':'ffdfaa':'ffc5ac')
+ border(mk,.046,.026,membrane);border(mk-.026,.019,.058,wall?onion?'ffd894':green?'8bdfb8':'ffdfaa':'ffc5ac')
  key='cyto'
  mesh(184,42,(u,v)=>[...edge(u,v*inner),.032+.018*(1-v*v),1-.16*v**9],fluid)
  for(let i=0;i<350;i++){
@@ -124,6 +275,10 @@ function model(type,quick=false){
   dots(.112,.338,.11);lyso(.615,-.19,.102);lyso(-.345,-.568,.061,null);lyso(.287,.565,.056,null)
   if(amo)vac(-.349,.485,.129,.117,'pump')
   mark('cyto',-.72,.025,.055)
+ }else if(onion){
+  nuc(-.68,-.08,.177);vac(.065,0,.528,.326)
+  mito(.647,-.275,.18,.75,true);mito(-.56,.235,.23,.69)
+  dots(.769,.168,.085);mark('cyto',-.251,.391,.055)
  }else if(green){
   nuc(root?-.588:-.46,-.162,.217);vac(root?-.185:.098,.107,root?.36:.465,.317)
   mito(root?-.68:.32,-.461,.14,.81,true);mito(root?-.64:-.53,.39,.45,.82)
@@ -146,7 +301,8 @@ function model(type,quick=false){
   ball(.704,-.449,-.028,.304,.278,.269,'ffd88c');ball(.704,-.45,.143,.126,.136,.132,'ac79ef')
   mark('cyto',-.163,-.51,.055)
  }
- return {p:new Float32Array(P),c:new Float32Array(K),t:new Uint32Array(T),binds,anchors,labels}
+ return geometry()
+ function geometry(){return {p:new Float32Array(P),c:new Float32Array(K),t:new Uint32Array(T),binds,anchors,labels}}
 }
 
 // Orthographic projection and software depth buffer keep the cutaways usable without a GPU.

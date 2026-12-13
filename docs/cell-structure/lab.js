@@ -11,10 +11,18 @@ const paths={
 function ico(k,s=21){return '<svg aria-hidden="true" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+paths[k]+'</svg>'}
 
 for(let k of ['plus','minus','reset','help'])$(k).innerHTML=ico(k,19)
-let scope=true,type=0,mode=0,chosen='',game={},M,small,order,solved,hover='',timer,drag=null,ghost=null
+let revealed=false,expanded=false,scope=true,type=0,mode=0,chosen='',game={},M,small,order,solved,hover='',timer,drag=null,ghost=null
 try{game=JSON.parse(localStorage.getItem('cq-microscopy-1')||'{}')}catch{}
 function save(){try{localStorage.setItem('cq-microscopy-1',JSON.stringify(game))}catch{}}
-function round(){return [scope?'slide':'model',type,mode].join('-')}
+function hasCoreSet(){return !scope&&type<7&&Object.keys(coords[type]).some(k=>!coreParts.has(k))}
+function round(r=mode){return [scope?'slide':hasCoreSet()&&!expanded?'core':'model',type,r].join('-')}
+$('level').onclick=()=>{expanded=!expanded;start(type,mode)}
+$('show').onclick=()=>{
+ hide();chosen=hover='';revealed=!revealed
+ if(revealed)showMarkers(true)
+ updateStatus()
+ if(!revealed&&solved.length===targetOrder.length)finish()
+}
 $('help').onclick=()=>$('guide').showModal()
 let closeBtn=$('guide').querySelector('.close');closeBtn.innerHTML=ico('close',17)
 closeBtn.onclick=$('resume').onclick=()=>$('guide').close()
@@ -37,6 +45,7 @@ const coords=[
  {mem:[-.51,-.94],cyto:[-.035,-.91],mit:[.46,-.87],bud:[1.17,-.46],vac:[1.06,.42],rib:[-.08,.91],wall:[-1,.72],nuc:[-1.15,-.39]}
 ]
 coords[5]={...coords[0],pump:[-.16,.92],mem:[-.76,.84]}
+coords.push(...extraCoords)
 let W,H,size,zoom=1,spin=0,tilt=.57,ids,current,frame,settle,locations={},pins={},targetOrder
 const canvas=$('scene'),ctx=canvas.getContext('2d'),space=$('space')
 
@@ -128,42 +137,60 @@ function hit(e){
  }
  let direct=current.binds[ids[j*canvas.width+i]]
  let near=targetOrder.find(k=>Math.hypot(locations[k].u-x,locations[k].v-y)<14)
- if(near===chosen)return near
+ if(near===chosen&&chosen)return near
  if(type===3&&chosen==='hair'&&direct&&x>0){
   let a=locations.hair,b=locations.vac
   if((x-b.u)*(a.u-b.u)+(y-b.v)*(a.v-b.v)>.52*((a.u-b.u)**2+(a.v-b.v)**2))return 'hair'
  }
- if(direct===chosen)return direct
+ if(direct===chosen&&chosen)return direct
  return near||direct||''
 }
 
 function letter(k){return 'ABCDEFGHIJK'[targetOrder.indexOf(k)]}
+function inspect(k){
+ if(!parts[k]&&!extras[k])return
+ const prefix=targetOrder.includes(k)?letter(k)+' · ':''
+ note(prefix+entry(k)[0]+' '+colorKey(k),explanation(k),true)
+}
 function updateStatus(){
- let n=solved.length,total=targetOrder.length,forms=scope&&type===2
+ let n=solved.length,total=targetOrder.length,forms=scope&&type===2||type===8
  $('progress').textContent=n+' of '+total
  $('bar').style.width=n/total*100+'%'
  $('task').textContent=forms?(mode?'Match descriptions':'Identify shapes'):(mode?'Match functions':'Identify structures')
  $('names').textContent=forms?'Shapes':'Parts'
  $('roles').textContent=forms?'Descriptions':'Functions'
- $('instruction').textContent=n===total?'Select a match to review its explanation.':chosen?'Select the matching target, or choose another label.':'Drag a label to a letter, or tap both.'+(scope?' Two labels are extra.':'')
+ $('show').textContent=revealed?'Hide answers':'Show all'
+ $('show').setAttribute('aria-pressed',revealed)
+ $('level').hidden=!hasCoreSet()
+ $('level').textContent=expanded?'Practice class parts':'Practice all parts'
+ $('hint').hidden=revealed
+ $('tabs').hidden=revealed
+ if(revealed)$('task').textContent='Colour key'
+ $('instruction').textContent=revealed?(scope?'Slide colours vary with light and stain.':'Model colours help you tell parts apart.')+' Tap a row to learn more.':n===total?'Select a match to review its explanation.':chosen?'Select the matching target, or choose another label.':'Tap a structure to explore it. To practise, drag a label to a letter or tap both.'+(scope?' Two labels are extra.':'')
  for(let k of order){
   let el=$('item-'+k),done=solved.includes(k)
-  el.className='item'+(done?' done':'')+(chosen===k?' selected':'')
+  el.hidden=revealed&&!targetOrder.includes(k)
+  el.style.order=revealed?targetOrder.indexOf(k):0
+  el.className='item'+(revealed?' answer':'')+(done&&!revealed?' done':'')+(chosen===k?' selected':'')
   el.disabled=n===total&&!done
   el.setAttribute('aria-pressed',chosen===k)
   el.setAttribute('data-letter',done?letter(k):'')
-  el.textContent=entry(k)[mode]
+  if(revealed&&!el.hidden){
+   el.innerHTML='<span><b>'+letter(k)+' · '+entry(k)[0]+'</b> '+colorKey(k)+'<small>'+entry(k)[1]+'</small></span>'
+  }else if(done){
+   el.innerHTML='<span>'+entry(k)[mode]+' '+colorKey(k)+'</span>'
+  }else el.textContent=entry(k)[mode]
  }
  for(let k of targetOrder){
   let done=solved.includes(k),pin=pins[k]
   pin.className='pin'+(done?' done':'')+(hover===k?' over':'')
   pin.textContent=letter(k)
-  pin.title=done?entry(k)[0]:'Target '+letter(k);pin.setAttribute('aria-label',pin.title)
+  pin.title=done||revealed?entry(k)[0]:'Target '+letter(k);pin.setAttribute('aria-label',pin.title)
  }
 }
 function start(i,m=0){
  hide();chosen=hover=''
- type=i;mode=m
+ type=i;mode=m;revealed=false
  let d=slides[i]
  if(scope)specimen(i)
  else if(!M||M.which!==i){M=model(i);M.which=i;small=model(i,true)}
@@ -171,19 +198,23 @@ function start(i,m=0){
  $('scope').setAttribute('aria-pressed',scope);$('model').setAttribute('aria-pressed',!scope)
  $('focusRow').hidden=!scope;$('rotate').hidden=scope
  $('title').textContent=scope?d[1]:cells[i][0]
- $('meta').textContent=scope?'Simulated slide · '+d[2]:'3D cutaway · Illustrative colors and scale'
+ $('meta').textContent=scope?'Simulated slide · '+d[2]:'3D model · Illustrative colours and scale'
+ $('original').textContent=$('mobileLink').textContent=i===8?'Compare with salt crystals':i===9?'See a whole shrimp':'Compare with a real specimen'
  $('original').href=$('mobileLink').href='https://commons.wikimedia.org/wiki/File:'+references[i]
  canvas.setAttribute('aria-label',scope?'Simulated microscope slide. Zoom and use arrow keys to pan.':'3D model. Use arrow keys to rotate.')
- targetOrder=shuffle(scope?d[3].split(' '):Object.keys(coords[i]))
- order=shuffle(scope?(d[3]+' '+d[4]).split(' '):cells[i][1].split(' '))
+ const keys=scope?d[3].split(' '):Object.keys(coords[i])
+ targetOrder=shuffle(hasCoreSet()&&!expanded?keys.filter(k=>coreParts.has(k)):keys)
+ order=shuffle(scope?(d[3]+' '+d[4]).split(' '):targetOrder)
  solved=game[round()]??=[]
- for(let j=0;j<6;j++)$('cell'+j).setAttribute('aria-pressed',i===j)
+ for(let j of specimenOrder.slice(0,5))$('cell'+j).setAttribute('aria-pressed',i===j)
+ $('more').value=specimenOrder.indexOf(i)<5?'':String(i)
+ $('more').className=$('more').value?'active':''
  for(let j of [0,1])$(j?'roles':'names').setAttribute('aria-pressed',mode===j)
  $('items').replaceChildren();$('pins').replaceChildren();pins={};locations={}
  for(let k of order){
   let el=document.createElement('button');el.id='item-'+k
   el.onpointerdown=e=>begin(e,k)
-  el.onclick=e=>{if(e.detail===0)select(k)}
+  el.onclick=e=>{if(e.detail===0||revealed||solved.includes(k))select(k)}
   $('items').append(el)
  }
  for(let k of targetOrder){
@@ -192,10 +223,13 @@ function start(i,m=0){
  updateStatus();showMarkers(true);reset()
  if(targetOrder.length===solved.length)finish()
 }
-slides.forEach(([name],i)=>{
- let el=document.createElement('button');el.id='cell'+i;el.textContent=name;el.onclick=()=>start(i)
- $('picker').append(el)
+specimenOrder.forEach((i,j)=>{
+ let el=document.createElement(j<5?'button':'option')
+ el.id='cell'+i;el.textContent=slides[i][0]
+ if(j<5){el.onclick=()=>start(i);$('picker').append(el)}
+ else{el.value=String(i);$('more').append(el)}
 })
+$('more').onchange=()=>{if($('more').value!=='')start(Number($('more').value))}
 $('names').onclick=()=>{if(mode)start(type,0)};$('roles').onclick=()=>{if(!mode)start(type,1)}
 function hide(){clearTimeout(timer);$('note').hidden=true}
 function note(title,message,good=false,ms=0){
@@ -206,14 +240,15 @@ function note(title,message,good=false,ms=0){
  if(ms)timer=setTimeout(hide,ms)
 }
 function select(k){
+ if(revealed){inspect(k);return}
  hide();chosen=chosen===k?'':k
- if(solved.includes(k)){chosen='';note(letter(k)+' · '+entry(k)[0],explanation(k),true)}
+ if(solved.includes(k)){chosen='';inspect(k)}
  else if(chosen)showMarkers(true)
  updateStatus()
 }
 
 function begin(e,k){
- if(e.button!==0||drag||fingers.size)return
+ if(e.button!==0||drag||fingers.size||revealed||solved.includes(k))return
  hide()
  drag={k,x:e.clientX,y:e.clientY,id:e.pointerId,el:e.currentTarget}
  e.currentTarget.setPointerCapture(e.pointerId)
@@ -247,14 +282,9 @@ function release(e){
 window.addEventListener('pointerup',release);window.addEventListener('pointercancel',release)
 
 function attempt(k){
- if(!targetOrder.includes(k))return
+ if(!chosen||revealed){inspect(k);return}
  hide()
- if(!chosen){
-  if(solved.includes(k))note(letter(k)+' · '+entry(k)[0],explanation(k),true)
-  else note('Target '+letter(k),'Select a label first, then choose its matching target.',true,2200)
-  return
- }
- if(k!==chosen){
+ if(!targetOrder.includes(k)||k!==chosen){
   note('Try again','That label does not match this target. You can try another location or choose another label.',false,2600)
   return
  }
@@ -270,12 +300,12 @@ function drawLines(){
 }
 
 function finish(title,reason){
- let alt=[scope?'slide':'model',type,1-mode].join('-')
+ let alt=round(1-mode)
  let other=(game[alt]||[]).length<targetOrder.length
- let next=other?type:(type+1)%6
- let label=other?(mode?'Try the names':scope&&type===2?'Match descriptions':'Match functions'):'Next specimen'
+ let next=other?type:specimenOrder[(specimenOrder.indexOf(type)+1)%specimenOrder.length]
+ let label=other?(mode?'Try the names':(scope&&type===2||type===8)?'Match descriptions':'Match functions'):'Next specimen'
  note(title||'All targets matched', (reason?reason+'<br>':'')+'<b>'+targetOrder.length+' of '+targetOrder.length+' matched.</b> '+(scope?slides[type][6]:cells[type][2])+'<button class="primary" id="next">'+label+'</button>',true)
- $('next').onclick=()=>{start(next,other?1-mode:0);$('cell'+next).scrollIntoView({block:'nearest',inline:'nearest'})}
+ $('next').onclick=()=>{start(next,other?1-mode:0)}
 }
 $('hint').onclick=()=>{
  if(solved.length===targetOrder.length){finish();return}
@@ -287,8 +317,7 @@ $('hint').onclick=()=>{
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){hide();chosen='';updateStatus()}})
 const params=new URLSearchParams(location.search)
-const selected=['cheek','leaf','bacteria','root','yeast','amoeba'].indexOf(params.get('specimen'))
+const selected=slugs.indexOf(params.get('specimen'))
 scope=params.get('view')!=='model'
-start(Math.max(0,selected))
-if(selected>0)$('cell'+selected).scrollIntoView({block:'nearest',inline:'nearest'})
+start(selected<0?specimenOrder[0]:selected)
 new ResizeObserver(()=>{if(W!==space.clientWidth||H!==space.clientHeight)move()}).observe(space)

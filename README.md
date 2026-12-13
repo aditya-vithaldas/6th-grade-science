@@ -2,11 +2,13 @@
 
 [Open the science menu](https://aditya-vithaldas.github.io/6th-grade-science/) · [Cell Structure](https://aditya-vithaldas.github.io/6th-grade-science/cell-structure/)
 
-The first lesson explores cheek cells, Elodea leaf cells, bacteria, root hairs, budding yeast and amoebas.
+The lab opens with onion bulb cells, a chicken feather barb, Himalayan salt, a shrimp antenna and a water flea (Daphnia). Ten comparisons follow. Choose cheek cells, Elodea leaf cells, bacteria, root hairs, budding yeast, an amoeba, Paramecium, Euglena, Volvox or Spirogyra.
+
+Tap a structure or a letter with no label selected to identify it. **Show all** displays the answer key for the current exercise, with names, colours and roles. **Hide answers** restores the same round and score. Salt uses crystal geometry and the bacteria slide compares shapes.
 
 **Microscope** lets students adjust focus, zoom and pan through simulated slides. Hide the targets to sketch a specimen, then drag labels to the structures or tap a label and its target. Each slide has two extra choices. Links to Wikimedia Commons open real specimen photographs for comparison.
 
-**3D model** shows simplified cutaways of cell interiors. Rotate the model, zoom and match each part to its function. The shapes, sizes and colors are illustrative.
+**3D model** shows simplified cutaways and specimen models. Cell practice starts with the relevant class parts. Where extra cell structures are available, use **Practice all parts** for the extended exercise. Rotate the model, zoom and match each part to its function. The shapes, sizes and colors are illustrative.
 
 The site uses no accounts or server-side database. Lesson progress is kept in local browser storage.
 
