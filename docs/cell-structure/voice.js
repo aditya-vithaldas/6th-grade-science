@@ -52,7 +52,7 @@ function createVoiceGuide(){
   paused=false;paint()
   caption.hidden=false
   caption.textContent=(targetOrder.includes(k)?letter(k)+' · ':'')+line[2]
-  focus(k)
+  focus(k==='instead'?queue[position+1]:k)
   try{
    context??=new (window.AudioContext||window.webkitAudioContext)()
    if(context.state!=='running')await context.resume()

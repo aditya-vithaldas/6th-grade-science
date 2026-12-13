@@ -1,5 +1,5 @@
 const fs=require('node:fs')
-const rows=Array.from({length:15},(_,i)=>{
+const rows=Array.from({length:25},(_,i)=>{
  const pixels=fs.readFileSync('generated/'+i+'.mask')
  const runs=[]
  for(let j=0;j<pixels.length;){

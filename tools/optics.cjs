@@ -15,9 +15,11 @@ const gauss=t=>E(-t*t)
 const sets=[
  ['nuc','mem','cyto'],['wall','chl','vac'],['rod','chain','cluster'],['hair','wall','tissue'],['bud','parent','wall'],['pseudo','food','cyto'],['wall','nuc','vac'],
  ['barb','barbule','hook'],['face','edge','corner'],['segment','joint','seta'],['shell','paddle','eye','egg','leg','gut','head','spine'],
- ['cilia','pump','cyto'],['chl','whip','spot','cyto'],['matrix','member','daughter'],['wall','chl','vac']
+ ['cilia','pump','cyto'],['chl','whip','spot','cyto'],['matrix','member','daughter'],['wall','chl','vac'],
+ ['red','white','plate'],['pore','guard','skin'],['blade','ridge','stalk'],['focusPt','rings','rays'],['coat','spike','aperture'],
+ ['tentacle','column','base'],['valve','stripes','slit'],['crown','trunk','foot'],['vein','sheet','fringe'],['cuticle','cortex','medulla']
 ]
-const filters=[[1,.55,.18],[.56,.36,1.08],[.65,1,.46],[.55,.59,.78],[.73,.69,.64],[.58,.57,.64],[.36,.74,1.43],[.69,.86,1.1],[.29,.74,.92],[.54,.79,1.05],[.6,.7,.95],[.6,.66,.72],[.97,.45,1.34],[1.14,.48,1.2],[1.1,.5,1.28]]
+const filters=[[1,.55,.18],[.56,.36,1.08],[.65,1,.46],[.55,.59,.78],[.73,.69,.64],[.58,.57,.64],[.36,.74,1.43],[.69,.86,1.1],[.29,.74,.92],[.54,.79,1.05],[.6,.7,.95],[.6,.66,.72],[.97,.45,1.34],[1.14,.48,1.2],[1.1,.5,1.28],[.28,1.3,.87],[1,.52,1.47],[.34,.9,1.7],[.61,.71,.86],[.27,.83,1.83],[.76,.66,1.04],[.58,.74,1.11],[.69,.71,.88],[.76,.84,.97],[.66,.94,1.26]]
 function generate(type){
  seed=80+type
  let z=new Float32Array(N),mask=new Uint8Array(N),fog=new Float32Array(N),depth=z
@@ -410,6 +412,127 @@ function generate(type){
   }
  }
 
+ // Additional specimens. The same geometry drives contrast and hit testing.
+ function tissue(r,d,x,y){
+  return (d>0?.16+noise(x,y,28)*.11+.13*noise(x,y,4)+.32*hiPass(x,y):0)+.46*gauss(d/3)+.19*gauss((d-9)/3)
+ }
+ if(type===15){
+  for(let j=-4;j<=4;j++)for(let i=-5;i<=5;i++){
+   let x=800+171*i+83*(j%2)+R()*31-15,y=600+155*j+R()*34-17
+   if(h(x-846,y-580)<260||h(x-664,y-778)<104)continue
+   oval(x,y,68+R()*13,64+R()*9,R()*tau,1,(r,d,x,y)=>d>0?.13+.58*gauss((r-.7)/.35)+.12*noise(x,y,4):.25*gauss(d/3),.017)
+  }
+  oval(846,580,139,138,0,2,tissue,.045)
+  for(let [x,y,t] of [[789,529,.75],[829,627,-.75],[913,560,.3]])oval(x,y,47,63,t,2,(r,d,x,y)=>d>=0?1.19+.57*noise(x,y,6):.4*gauss(d/2),.07)
+  for(let [x,y] of [[664,778],[695,802],[1072,340],[400,787],[1073,745]])oval(x,y,20,16,R()*3,3,(r,d,x,y)=>d>0?1.3+.8*noise(x,y,3):0,.12)
+ }
+ if(type===16){
+  zone(800,600,800,600,(x,y,i,X,Y)=>{
+   let a=X+49*S(Y/63)+12*C(X/32)+12*S(Y/16),b=Y+42*S(X/74)+17*C(X/25)
+   let d=min(A((a+308)%308-154),A((b+229)%229-115))
+   z[i]=.13+.44*gauss(d/4)+.19*gauss((d-8)/4)+.11*noise(X,Y,23)+.1*noise(X,Y,5);mask[i]=3
+   let r=h(x/323,y/175)
+   if(r<1.035){
+    let gap=h(x/228,y/37)
+    z[i]=.27+.11*noise(X,Y,7)+.62*gauss((1-r)*44)+.65*gauss((gap-1)*11)
+    mask[i]=2
+    if(gap<1){mask[i]=1;z[i]=1.06+.24*noise(X,Y,6)}
+   }
+  })
+  for(let s of [-1,1])for(let j=0;j<20;j++){
+   let x=(R()-.5)*507,y=(54+R()*80)*Q(1-(x/305)**2)
+   oval(800+x,600+y*s,14,9,R()*tau,2,(r,d)=>d>0?.71:.1*gauss(d/3))
+  }
+ }
+ if(type===17){
+  for(let j of [-2,-1,0,1,2]){
+   let cy=600+253*j,cx=770+92*(j%2)
+   line(cx-547,cy,cx-308,cy,19,3,.75,.9)
+   zone(cx,cy,408,170,(x,y,i,X,Y)=>{
+    let t=(x+389)/769
+    if(t<0||t>1)return
+    let d=min(122*(1-(1-t)**4)+22*t-A(y),352+26*C(y*.094)-x)
+    if(d<0)return
+    let a=A((y+210+6*S(x/170)+y*(1-t)*.24)%19-9.5)
+    z[i]=.35+.3*gauss(d/3)+.6*gauss(a/2.5)+.19*gauss((x%13)/2)+.18*noise(X,Y,10)
+    mask[i]=a<3?2:1
+   })
+  }
+ }
+ if(type===18||type===21){
+  zone(800,600,620,450,(x,y,i,X,Y)=>{
+   let fish=type===18,r=fish?h(x/474,y/362):h(x/524,y/184)*(1+.26*A(x/524)*A(y/184))
+   if(r>1.02)return
+   let w=(1-r)*240
+   z[i]=.12+.6*gauss(w/3)+.25*gauss((w-8)/2)+.13*noise(X,Y,8)+.09*noise(X,Y,48)
+   if(fish){
+    let a=angle(y,x),l=r*112+.6*S(a*5)+noise(X,Y,32)
+    let ridge=A(S(l*.71)),spoke=A(S(a*6))
+    mask[i]=r<.139?1:spoke<.065&&r>.22?3:2
+    z[i]+=r<.14?.27*hiPass(X,Y):.34*gauss(ridge/.4)+.58*gauss(spoke/.043)
+   }else{
+    let b=A(S((x+.036*y*y/56)*.164)),sl=A(y-6*S(x/138))
+    mask[i]=r>.89?1:sl<11?3:2
+    z[i]+=(r<.9&&sl>19?.5*gauss(b/.48)*(.78+.18*C(y*.7)):0)+.67*gauss(sl/4)+.26*gauss((sl-10)/3)
+   }
+  })
+ }
+ if(type===19){
+  for(let [cx,cy,a] of [[138,160,197],[1410,962,168],[1487,124,134],[168,1016,180],[800,600,256]]){
+   oval(cx,cy,a,a,0,1,(r,d,X,Y)=>tissue(r,d,X,Y)+(d>0?.38+.52*hiPass(X,Y)+.26*noise(X,Y,13):0)+.44*gauss((d-16)/8))
+   for(let j=0;j<31;j++){
+    let t=j*tau/31
+    line(cx+.959*a*C(t),cy+.959*a*S(t),cx+1.205*a*C(t),cy+1.205*a*S(t),a*.056,2,.75,.065)
+   }
+   for(let j=1;j<80;j++){
+    let r=.86*a*Q(j/80),x=cx+r*S(j*2.4),y=cy+r*C(j*2.4)
+    oval(x,y,8,9,.4,2,(r,d)=>.65*gauss(d/4))
+   }
+   oval(cx+.51*a,cy+.18*a,a*.105,a*.22,-.28,3,(r,d,X,Y,u,v,i)=>{if(d>0)z[i]=.125;return .84*gauss(d/4)})
+  }
+ }
+ if(type===20){
+  for(let j=0;j<8;j++){
+   let a=(j-3.5)*.49
+   fibre(t=>[765+S(a)*(40+445*t)+26*S(9*t+j),462-C(a)*(50+304*t)+35*S(j+5*t),1-.76*t],14,1,.65,375)
+  }
+  fibre(t=>[765+102*t+23*S(t*7),435+513*t,1-.56*t+.09*S(t*17)],73,2,.41,260)
+  oval(882,950,78,32,.08,3,tissue)
+ }
+ if(type===22){
+  fibre(t=>[805+36*S(t*3),702+206*t,1-.6*t],63,3,.35,192)
+  for(let s of [-1,1])line(810,898,810+57*s,1002,17,3,.6,.1,10)
+  oval(800,600,161,231,-.13,2,tissue,.044)
+  for(let j=0;j<45;j++)oval(800+R()*164-82,530+R()*173,8+R()*24,8+R()*27,R()*4,2,(r,d)=>.21*gauss(d/3)+.14*gauss(r*2))
+  for(let s of [-1,1]){
+   let x=790+s*94
+   oval(x,379,102,58,.28*s,1,tissue)
+   for(let j=0;j<55;j++){
+    let a=j/54*3.1+3.16
+    line(x+100*C(a),380+54*S(a),x+133*C(a)+11,380+111*S(a),2,1,.55,.3)
+   }
+  }
+ }
+ if(type===23){
+  oval(800,600,608,176,-.157,2,tissue)
+  for(let j=-1;j<=1;j++)line(289,682,1271,525+95*j,6,1,.82,.6,64*j)
+  for(let j=0;j<=138;j++){
+   let t=.18+2.81*j/138,x=800+603*C(t)+28*S(t),y=600-95*C(t)+174*S(t)
+   line(x,y,x+47*C(t)+22,y+76*S(t),4,3,.72,.24)
+  }
+ }
+ if(type===24){
+  zone(800,600,800,422,(x,y,i,X,Y)=>{
+   y+=.16*x+9*S(x/220)
+   let d=141-A(y)+noise(X,Y,35)*5
+   if(d<0)return
+   mask[i]=d<23?1:A(y)<27+noise(X,Y,32)*13?3:2
+   z[i]=.55+noise(X,Y,18)*.14+noise(X,Y,4)*.21+.22*S(y*1.6+x*.009)**4+.6*gauss(d/5)
+   if(mask[i]===3)z[i]+=.58+.66*noise(X,Y,10)
+   if(mask[i]===1)z[i]+=.67*gauss(S((x+.46*d+3*noise(X,Y,9))*.081)/.27)
+  })
+ }
+
  depth=z;specks(580)
  function blur(field,n,count=3){
   let a=field,b=new Float32Array(N)
@@ -429,13 +552,14 @@ function generate(type){
  }
  const F=blur(fog,5),Z=blur(z,type===2?2:1,2),D=blur(new Float32Array(Z),4)
  let out=new Uint8ClampedArray(N*3)
- let tint=[[222,235,240],[234,236,205],[244,237,233],[239,237,218],[235,236,227],[237,235,214],[251,234,189],[243,239,220],[255,242,238],[242,236,215],[233,237,221],[226,236,225],[239,242,217],[236,242,224],[247,246,214]][type]
+ let tint=[[222,235,240],[234,236,205],[244,237,233],[239,237,218],[235,236,227],[237,235,214],[251,234,189],[243,239,220],[255,242,238],[242,236,215],[233,237,221],[226,236,225],[239,242,217],[236,242,224],[247,246,214]][type]||[241,240,229]
  for(let i=0;i<N;i++){
   let x=i%W,y=i/W|0,l=((x-805)**2+(y-573)**2)/970000
   let v=1.046-.135*l-.13*l**3+.061*noise(x,y,532)+.025*noise(x,y,34)+.014*noise(x,y,4)
   let grain=(R()+R()-1)*8
   for(let j=0;j<3;j++){
    let p=i+(1-j),k=Z[p]*1.17-D[p]*.17+F[p]
+   if(type===15&&mask[i]>1)k*=[2.6,.89,.54][j]
    if(type===12 && mask[i]===3)k*=[.21,2.4,1.5][j]
    out[3*i+j]=v*(tint[j]-14)*E(-k*filters[type][j])+14+grain+(R()-.5)*3
   }

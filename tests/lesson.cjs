@@ -35,7 +35,7 @@ eval(script.slice(0,script.lastIndexOf('})();'))+`
 
 assert.equal(scope,!location.search.includes('view=model'))
 assert.equal(type,selected<0?6:selected)
-assert.equal(slides.length,15)
+assert.equal(slides.length,25)
 assert.equal(cells.length,slides.length)
 assert.deepEqual(specimenOrder.slice(0,5),[6,7,8,9,10])
 assert.deepEqual(specimenOrder.map(i=>slugs[i]),Array.from(fs.readFileSync('docs/index.html','utf8').matchAll(/specimen=([a-z]+)/g),m=>m[1]))

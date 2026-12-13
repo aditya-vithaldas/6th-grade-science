@@ -31,7 +31,9 @@ function createQuiz(){
    return
   }
   $('quizStep').textContent=q.missed?'Review':q.deferred?'Asked later':'Question '+q.number+' of '+state.total
-  $('question').textContent=q.role?'Which target matches this clue? “'+entry(q.key)[1]+'”':'Can you find this part? '+entry(q.key)[0]
+  const [label,role]=entry(q.key)
+  const plural=['mit','rib','cilia','rings','stripes'].includes(q.key)
+  $('question').textContent=q.role?'Which target matches this clue? “'+role+'”':'Where '+(plural?'are':'is')+' the '+label[0].toLowerCase()+label.slice(1)+'?'
   for(let k of targetOrder){
    const b=document.createElement('button')
    b.textContent=letter(k);b.onclick=()=>answer(k)

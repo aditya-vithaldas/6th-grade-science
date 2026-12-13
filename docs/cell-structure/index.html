@@ -103,7 +103,7 @@ nav{padding:0 0 14px}
 <div class="wrap"><div class="quizStrip">
 <div class="quizActions"><button id="quizButton">Start quiz</button><button id="fresh" title="Clear the current exercise or quiz and start over">↻ Reset</button></div>
 <div id="quizTop" hidden><div class="row"><b id="score"></b><span id="quizStep"></span></div><div class="meter"><div id="quizBar"></div></div><h2 id="question" aria-live="polite"></h2></div>
-</div><nav aria-label="Choose a specimen"><div id="picker"></div><select id="more" aria-label="Explore ten more specimens"><option disabled value="">10 more specimens</option></select></nav><main>
+</div><nav aria-label="Choose a specimen"><div id="picker"></div><select id="more" aria-label="Explore twenty more specimens"><option disabled value="">20 more specimens</option></select></nav><main>
 <aside id="quizPanel" hidden><h2>Choose a target</h2><p>Tap the part in the picture or select its letter. Missed questions return for another try.</p>
 <div id="quizChoices"></div><p id="quizFeedback" role="status"></p>
 <div class="quizActions"><button id="later">Ask later</button><button id="giveUp">Show answer</button><button id="quizNext" hidden>Next question</button><button id="again" hidden>Play again</button></div>
@@ -125,15 +125,16 @@ nav{padding:0 0 14px}
 <div id="space"><canvas id="scene" tabindex="0" aria-label="Specimen viewer"></canvas><svg id="wires" aria-hidden="true"></svg><div id="pins"></div></div>
 <footer><label id="focusRow">Focus<input id="focus" type="range" min="-10" max="10" value="0" aria-label="Fine focus"></label><span id="rotate" hidden>Drag to rotate</span><a id="original" target="_blank" rel="noopener noreferrer">Compare with a real specimen</a><div class="actions"><button id="minus" aria-label="Zoom out"></button><span id="zoom">100%</span><button id="plus" aria-label="Zoom in"></button><button id="reset" title="Reset view" aria-label="Reset view"></button></div></footer>
 <div id="note" role="status" aria-live="polite" hidden></div></section></main></div>
-<dialog id="guide"><button class="close" aria-label="Close"></button><h2>Using the lab</h2><p>Select <b>Listen to tour</b> for a guided visit. The highlighted letter follows the voice. Tap a part to hear just that clue. Turn sound off for quiet practice.</p><p><b>Microscope</b> shows a simulated field of view. Select “Hide targets” to study the slide first. Adjust focus and zoom, then drag the slide to look around.</p><p>Tap a structure or a letter to see what it is. <b>Show all</b> opens a colour key with names and functions. Hide the answers to continue with the same score.</p><p>Drag a label to a letter, or tap a label and then its target. Two choices on each slide are extra. Use <b>Hint</b> for a clue. Select a matched label to reread the explanation.</p><p>Choose <b>Functions</b> to match each job. Compare shapes on the bacteria slide and crystal features in salt. You can also use Tab and Enter to make a match.</p><p><b>3D model</b> shows a simplified, colour-coded view. On cell models, start with the class parts or select all parts for a longer exercise. Drag to turn it. The model includes details that classroom microscopes cannot resolve. Scale and color are illustrative.</p><p>Real specimen links open reference photos on Wikimedia Commons and require internet access.</p><button class="primary" id="resume">Back to the lab</button></dialog>
+<dialog id="guide"><button class="close" aria-label="Close"></button><h2>Using the lab</h2><p>Choose <b>Start quiz</b> to answer one question at a time. Ask later to skip a question. Missed questions come back for review. Reset clears just the active quiz or practice round.</p><p>Select <b>Listen to tour</b> for a guided visit. The highlighted letter follows the voice. Tap a part to hear just that clue. Turn sound off for quiet practice.</p><p><b>Microscope</b> shows a simulated field of view. Select “Hide targets” to study the slide first. Adjust focus and zoom, then drag the slide to look around.</p><p>Tap a structure or a letter to see what it is. <b>Show all</b> opens a colour key with names and functions. Hide the answers to continue with the same score.</p><p>Drag a label to a letter, or tap a label and then its target. Two choices on each slide are extra. Use <b>Hint</b> for a clue. Select a matched label to reread the explanation.</p><p>Choose <b>Functions</b> to match each job. Compare shapes on the bacteria slide and crystal features in salt. You can also use Tab and Enter to make a match.</p><p><b>3D model</b> shows a simplified, colour-coded view. On cell models, start with the class parts or select all parts for a longer exercise. Drag to turn it. The model includes details that classroom microscopes cannot resolve. Scale and color are illustrative.</p><p>Real specimen links open reference photos on Wikimedia Commons and require internet access.</p><button class="primary" id="resume">Back to the lab</button></dialog>
 
-<script src="model.js?v=15"></script>
+<script src="model.js?v=25"></script>
 <script src="lessons.js?v=15"></script>
-<script src="masks.js?v=15"></script>
+<script src="masks.js?v=25"></script>
 <script src="slides.js?v=15"></script>
 <script src="specimens.js?v=15"></script>
 <script src="narration.js?v=16"></script>
-<script src="voice.js?v=16"></script>
-<script src="quiz.js?v=17"></script>
-<script src="lab.js?v=17"></script>
+<script src="collection.js?v=25"></script>
+<script src="voice.js?v=25"></script>
+<script src="quiz.js?v=25"></script>
+<script src="lab.js?v=25"></script>
 </body></html>

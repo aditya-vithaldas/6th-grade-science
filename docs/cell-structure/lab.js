@@ -203,8 +203,8 @@ function start(i,m=0){
  $('focusRow').hidden=!scope;$('rotate').hidden=scope
  $('title').textContent=scope?d[1]:cells[i][0]
  $('meta').textContent=scope?'Simulated slide · '+d[2]:'3D model · Illustrative colours and scale'
- $('original').textContent=$('mobileLink').textContent=i===8?'Compare with salt crystals':i===9?'See a whole shrimp':'Compare with a real specimen'
- $('original').href=$('mobileLink').href='https://commons.wikimedia.org/wiki/File:'+references[i]
+ $('original').textContent=$('mobileLink').textContent=i>=15?'Find real photos':i===8?'Compare with salt crystals':i===9?'See a whole shrimp':'Compare with a real specimen'
+ $('original').href=$('mobileLink').href=i>=15?'https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search='+encodeURIComponent(d[1]+' microscopy'):'https://commons.wikimedia.org/wiki/File:'+references[i]
  canvas.setAttribute('aria-label',scope?'Simulated microscope slide. Zoom and use arrow keys to pan.':'3D model. Use arrow keys to rotate.')
  const keys=scope?d[3].split(' '):Object.keys(coords[i])
  targetOrder=shuffle(hasCoreSet()&&!expanded?keys.filter(k=>coreParts.has(k)):keys)
