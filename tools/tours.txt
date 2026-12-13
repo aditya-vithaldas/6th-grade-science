@@ -1,0 +1,290 @@
+[feedback]
+yes Great work! You got it.
+nice Exactly right!
+look Well spotted!
+last Brilliant! That's the last match.
+miss Not quite. Here's what you picked.
+try Good try. Let's look at that spot.
+instead Now look at the highlighted part. That's your match.
+
+[onion]
+intro Imagine peeling an onion and finding a brick wall. Can you spot three clues that these bricks are actually cells?
+wall That's the cell wall. Trace the straight lines around one box. They support each cell like the frame of a tent.
+nuc That's the nucleus. Find the little brown oval that took up extra stain. It holds most of the cell's DNA, its instruction book.
+vac That's the permanent vacuole. See that big pale space? It's full of watery cell sap. Picture a water balloon pressing out against the walls.
+!chl Chloroplasts catch sunlight. This onion bulb grew underground, so its skin cells usually have none.
+!mit The onion has mitochondria, but this slide can't show their tiny folds. Try the model to find them.
+
+[feather]
+intro How does a chicken zip a feather back together without any fingers? Zoom in on the branches for a clue.
+barb That's a barb. Follow the thick brown strip. It branches off the feather's main shaft and supports a whole row of smaller branches.
+barbule That's a barbule. See the fine branch growing out of the barb? A row of these helps join neighboring barbs into one smooth sheet.
+hook That's a hooklet. Look for a tiny bent tip on a barbule. It catches the next barbule like the hooks on a backpack strap.
+!seta A sensory bristle would help an animal feel movement. These feather branches fit together to hold a shape.
+!cilia Cilia are tiny hairs on cells. Here you're looking at the branches of a feather.
+
+[salt]
+intro Can something grow without being alive? A grain of Himalayan salt can. Look for three clues to its crystal shape.
+face That's a crystal face. It's the broad, flat surface, like one side of a die. The repeating pattern inside salt can make square faces.
+edge That's an edge. Trace the straight line where two faces meet. A cube has twelve edges. How many can you see from here?
+corner That's a corner. Follow an edge until it ends. Three edges meet at each corner of a cube, even when one is hidden from view.
+!wall A cell wall supports a living cell. This crystal has flat surfaces but contains no cells.
+!nuc A nucleus stores DNA. Salt is a mineral, so it has no DNA or nucleus.
+
+[shrimp]
+intro Imagine trying to find your way through murky water with a pair of extra long fingers. That's one job of a shrimp's antennae.
+segment That's a segment. Look between two narrow bands. Each solid section is like one link in a chain.
+joint That's a joint. Spot the narrow band between two segments. Like the hinge on a door, it lets the antenna bend.
+seta That's a sensory bristle, called a seta. See the fine strand sticking out? Moving water bends it, giving the shrimp clues about what's nearby.
+!barbule A barbule branches from a feather. A shrimp uses its antenna to sense its surroundings.
+!cilia Cilia grow from individual cells. The strands here stick out from the shrimp's outer covering.
+
+[daphnia]
+intro Meet Daphnia, the water flea. This little cousin of a shrimp jumps through water. Can you work out which parts do the rowing?
+eye That's the compound eye. Find the dark circle in the head. Many tiny light sensors work together to detect movement.
+paddle That's a swimming antenna. Follow the long, forked arm from the head. It pushes against the water like an oar.
+shell That's the carapace. Trace the curved shell around the trunk. It's like a suit of armor you can see through.
+egg That's an egg. Look for a row of little balls under the mother's back. Each can develop into a young water flea.
+gut That's the gut. Follow the curved tube from the head through the body. Food travels along it as nutrients are absorbed.
+leg That's a feeding leg. Find the row of little combs beneath the gut. Their bristles strain tiny bits of food from the water.
+head That's the head. Look for the round end carrying the eye and the swimming antennae.
+spine That's the tail spine. The point at the back can make a water flea harder to swallow.
+!spot An eyespot helps a single cell sense light. A water flea has a whole eye made of many parts.
+!whip A flagellum is a thin thread that moves a cell. Look for the water flea's much larger, branching arms.
+
+[cheek]
+intro Run your tongue along the inside of your cheek. That smooth lining is a patchwork of tiny, flat cells. Let's explore one.
+mem That's the cell membrane. Follow the thin outline where the cell ends. The membrane controls what crosses that border.
+cyto That's cytoplasm. Look for the pale blue, slightly grainy filling. Many of the cell's chemical reactions happen here.
+nuc That's the nucleus. The dark blue oval stands out because it absorbed more stain. It holds most of the cell's DNA.
+!wall Cheek cells are animal cells. They have a flexible membrane but no stiff cell wall.
+!mit Mitochondria are present, but this stain doesn't show them clearly. You can pick them out in the model.
+
+[leaf]
+intro Here's a leaf from a water plant. Imagine shrinking down until you could step inside one of these green rooms.
+wall That's a cell wall. Trace the line between neighboring rooms. Stiff walls help the leaf keep its shape.
+chl That's a chloroplast. Look for little green ovals near the edges. They catch light energy to make sugars, like tiny solar kitchens.
+vac That's the permanent vacuole. The clear middle holds watery cell sap. It takes up so much room that it pushes the chloroplasts toward the edges.
+!mem The membrane lies just inside the wall. They're pressed so close together that you can't separate them on this slide.
+!nuc The nucleus is there, but it doesn't stand out on this unstained slide. Try the model for a closer look.
+
+[bacteria]
+intro If these bacteria were beads, how would you sort them? Check the shape of one cell, then see how the cells fit together.
+rod That's a bacillus. Look for one straight rod, longer than it is wide. Think of a tiny grain of rice.
+chain That's a chain of cocci. Follow the round cells touching end to end. They stayed together after dividing, like beads on a necklace.
+cluster That's a cluster of cocci. The round cells touch in several directions, like a bunch of grapes. Can you see why it's called a cluster?
+!spiral A spiral bacterium would curl like a corkscrew. The three targets here have straight or round cells.
+!pair A pair would be just two round cells together. Look for a longer chain or a larger group here.
+
+[root]
+intro How does a plant drink without a mouth? Look at the tiny extensions on the outside of this root.
+tissue That's an epidermal cell. Find the row of closely packed cells along the root. Together they form a protective skin.
+wall That's the cell wall. Trace a firm boundary between two neighboring cells. It helps them hold their shape.
+hair That's a root hair. Follow the long, thin extension back to a single cell. It gives water and minerals more surface to enter through.
+!chl Chloroplasts catch sunlight. Underground root hairs usually grow in darkness and lack these green structures.
+!nuc A root hair cell has a nucleus, but you can't make it out on this slide. Look inside the model.
+
+[yeast]
+intro What makes bread dough puff up? These tiny yeast cells release bubbles of gas as they feed. Can you spot one making a new cell?
+parent That's the parent cell. Find the larger oval in an attached pair. It supplies materials and a copy of its DNA to the growing cell.
+bud That's a bud. Look for a smaller bump attached to a larger oval. It grows until it can separate and live on its own.
+wall That's the cell wall. Trace the rim around the yeast cell. This tough layer helps the cell hold its shape as it grows.
+!nuc Yeast has a nucleus, but it's hard to distinguish here without a special stain. Look for it in the model.
+!mit Yeast needs mitochondria, but they're too hard to pick out in this view. Switch to the model to find them.
+
+[amoeba]
+intro What if you could grow an arm just where you needed one? An amoeba changes shape to move and catch lunch.
+pseudo That's a pseudopod. See the lobe reaching out from the edge? Its name means false foot. The amoeba can wrap it around food.
+cyto That's cytoplasm. Find the grainy filling inside the cell. It flows into the growing lobe, carrying other cell parts along.
+food That's a food vacuole. Look for a round pocket with bits inside. It's like a lunch bag that digests the food it carries.
+!nuc The amoeba has a nucleus, but the marked pocket contains food. Look for the nucleus in the model.
+!wall A rigid cell wall would make shape changing difficult. An amoeba has a flexible membrane instead.
+
+[paramecium]
+intro Imagine a slipper that swims. A paramecium is one cell, yet it has a whole team of rowers.
+cilia Those are cilia. Look for the fringe of short hairs around the edge. They beat in waves to move the cell and sweep food toward it.
+pump That's a contractile vacuole. Find a round pocket near either end. Like a pump in a leaky boat, it pushes extra water out.
+cyto That's cytoplasm. Look between the water pumps for a grainy filling. It holds the cell's parts and carries materials around.
+!whip A flagellum is a long, whip-like thread. Look closely at how short the hairs on this cell are.
+!chl Chloroplasts are green and catch light. This paramecium feeds on tiny organisms instead.
+
+[euglena]
+intro Is that a swimming leaf? Meet Euglena. It's just one cell, and it can swim toward the light it needs to make food.
+whip That's the flagellum. Follow the single long thread waving out from the front. It pulls the cell through water.
+spot That's the eyespot. Find the little red patch near the thread. It shades a light sensor, helping the cell work out where the light is.
+chl That's a chloroplast. Find one of the dark green patches inside the cell. It uses energy from light to make sugars.
+cyto That's cytoplasm. It's the lighter filling between the green patches, where many chemical reactions take place.
+!cilia Cilia would look like a short fringe. This swimmer has one long thread sticking out.
+!eye A compound eye has many light sensors. Euglena has a much simpler way to find the light.
+
+[volvox]
+intro This green ball is a team. It's called Volvox. Zoom in and see how many tiny players you can spot.
+member That's a surface cell. Find one small green dot on the outside. Its two tiny threads beat in time with its neighbors to move the whole colony.
+matrix That's the jelly layer. Look at the pale material between the dots. It holds the cells together, like fruit suspended in jelly.
+daughter That's a daughter colony. Look for a smaller green ball made of many dots inside the big one. One day it can swim away on its own.
+!nuc A nucleus sits inside a single cell. The little balls here are big enough to contain many cells.
+!vac A vacuole is a fluid-filled pocket inside one cell. The structures here belong to a whole colony.
+
+[spirogyra]
+intro Can you spot a green spiral inside a clear tube? That's the clue behind the name Spirogyra, a thread of algae.
+wall That's the cell wall. Find a line running across the thread. It marks where one cell ends and its neighbor begins.
+chl That's a chloroplast. Trace the green ribbon winding like a spiral staircase. Its green pigment catches sunlight to help make sugar.
+vac That's the permanent vacuole. The clear space inside the spiral holds cell sap. It helps keep the cell firm, like air in a bicycle tire.
+!cilia Cilia would form a fringe of short hairs. These threads are chains of cells joined by walls.
+!whip A flagellum sticks out from a cell to help it swim. This spiral stays inside the cell.
+
+[onion-model]
+intro Welcome inside an onion cell. In this model, colors help you spot tiny parts a classroom microscope can't show clearly.
+wall That's the cell wall. Trace the thick amber frame. It gives each onion cell its boxy shape.
+mem That's the cell membrane. Follow the thinner strip just inside the wall. It chooses what can enter and leave.
+vac That's the permanent vacuole. The big blue sac holds watery cell sap. As it fills, it presses outward and helps the onion stay crisp.
+nuc That's the nucleus. Find the purple ball squeezed off to one side. It holds most of the cell's DNA.
+cyto That's cytoplasm. Look for the creamy filling around the blue sac. Many chemical reactions happen in this thin layer.
+mit Those are mitochondria. Find the orange shapes with folds inside. They release energy from food, even underground in the dark.
+rib Those are ribosomes. Spot the tiny dark dots grouped together. They build proteins, one small piece at a time.
+
+[cheek-model]
+intro You have a tiny manufacturing team inside each cheek cell. Can you tell the instruction library from the assembly line?
+mem That's the cell membrane. Trace the pink outer rim. It controls what comes in and what goes out.
+cyto That's cytoplasm. Look for the peach filling between the parts. It's where the cell starts breaking down sugar.
+nuc That's the nucleus. Find the purple ball with a darker center. It's the library where most of the cell's DNA is stored.
+mit Those are mitochondria. Find the orange shapes with a folded line inside. They use energy from food to make ATP, the cell's energy supply.
+rib Those are ribosomes. Look for tiny dark blue dots. Like beads on a string, they join amino acids together to make proteins.
+er That's the rough ER. See the blue folds studded with dots? The dots are ribosomes. The folds help process and move newly made proteins.
+gol That's the Golgi apparatus. Look for a turquoise stack of curved ribbons. It sorts and packs proteins for delivery.
+lys That's a lysosome. Find a small golden bubble. Enzymes inside break down worn out parts for recycling.
+
+[leaf-model]
+intro How does a leaf make sugar during the day and still use energy all night? Look for two very different kinds of tiny machinery.
+chl That's a chloroplast. Find the green oval with stacks of discs inside. It captures sunlight to make sugars.
+mit Those are mitochondria. Look for the orange folds. They release energy from food day and night, even when the leaf is in darkness.
+vac That's the permanent vacuole. See the big blue sac? Water inside it pushes outward and helps the leaf stand firm.
+wall That's the cell wall. The thick green frame resists the outward push of water and keeps the cell in shape.
+mem That's the cell membrane. Trace the thin band just inside the thick wall. It controls which substances cross into the cell.
+cyto That's cytoplasm. Look for the pale filling around the green ovals. It's the site of many chemical reactions.
+nuc That's the nucleus. The purple sphere holds most of the DNA. Think of it as the master copy of the cell's instructions.
+rib Those are ribosomes. Zoom in on the tiny dark blue dots. They build proteins from smaller pieces called amino acids.
+
+[bacteria-model]
+intro How can a cell keep its instructions without a nucleus? Let's explore one rod shaped bacterium. Some of its features vary between species.
+wall That's the cell wall. The thick outer layer helps this bacterium keep its rod shape.
+mem That's the cell membrane. Look just inside the wall for a thinner band. It controls what enters and leaves.
+cyto That's cytoplasm. Find the pale filling around the tangled coil. Chemical reactions here keep the bacterium alive.
+rib Those are ribosomes. Find the cluster of tiny dark blue dots. They use instructions copied from DNA to make proteins.
+dna That's the nucleoid. See the tangled purple coil? The main DNA sits here without a separate envelope around it.
+plasmid That's a plasmid. Look for a small pink loop apart from the big tangle. It's a separate ring of DNA carrying extra instructions.
+tail That's a flagellum. Follow the long, wavy tail outside the cell. It spins like a propeller to move the bacterium.
+
+[root-model]
+intro A root hair is a single cell with a very long reach. How does it take in water while keeping its shape?
+wall That's the cell wall. Follow the thick green outline around the long extension. It supports the whole shape.
+mem That's the cell membrane. The thin band inside the wall controls what moves from the soil into the cell.
+vac That's the permanent vacuole. The large blue sac stores water and dissolved substances. Its outward pressure helps the cell stay firm.
+cyto That's cytoplasm. Find the pale layer around the blue sac. Materials move through it as chemical reactions take place.
+nuc That's the nucleus. Find the purple ball near the wide end. It stores most of the cell's genetic instructions.
+mit Those are mitochondria. Find the folded orange shapes. They supply energy to help the root take in mineral ions.
+rib Those are ribosomes. Look for the tiny blue dots. They build proteins, including ones that move minerals across the membrane.
+hair That's the root hair. Follow the long, narrow extension. Its extra surface touches more soil, helping water enter the cell.
+
+[yeast-model]
+intro This cell can turn sugar into gas bubbles that lift a loaf of bread. Let's take a look inside a single yeast cell.
+wall That's the cell wall. Trace the thick golden rim. It keeps this tiny fungus in shape.
+mem That's the cell membrane. Find the narrow layer just under the wall. It controls which nutrients pass through.
+cyto That's cytoplasm. Look for the creamy filling. It's where yeast can turn sugar into alcohol and carbon dioxide gas.
+nuc That's the nucleus. Find the purple sphere. It holds the DNA that yeast copies before making a new cell.
+mit Those are mitochondria. Find the orange shapes with folds. When oxygen is available, they help yeast get more energy from sugar.
+rib Those are ribosomes. The tiny blue dots build the proteins that a growing yeast cell needs.
+vac That's a vacuole. Find the blue storage sac. It doubles as a recycling center, breaking down worn out cell parts.
+bud That's a bud. Look for the smaller round bump on the outside. It can grow into a separate yeast cell.
+
+[amoeba-model]
+intro Here comes a shape shifter. An amoeba has no bones or stiff wall. Which parts help it move, eat and survive in a pond?
+mem That's the cell membrane. Follow the wavy blue edge. This flexible boundary can wrap around a meal.
+cyto That's cytoplasm. Look for the pale blue filling around the parts. As it flows into a lobe, the amoeba moves.
+nuc That's the nucleus. Find the round purple structure. It holds most of the cell's DNA, the instructions for running the cell.
+mit Those are mitochondria. Look for folds inside the orange shapes. They help release the energy an amoeba uses to move.
+rib Those are ribosomes. Find the tiny dark dots. They join amino acids to make proteins.
+pump That's the contractile vacuole. Find a small blue sac. Like a pump in a boat, it pushes out extra water.
+er That's the rough ER. The blue folds near the nucleus are covered in ribosomes. They help prepare new proteins for transport.
+gol That's the Golgi apparatus. Find a stack of curved turquoise ribbons. It sorts and packages proteins, ready to send them on their way.
+lys That's a lysosome. Look for a small golden bubble. Its enzymes help break down materials the amoeba takes in.
+
+[blood]
+intro A drop of human blood is a busy delivery service. Can you spot the oxygen carriers, the defenders and the repair crew?
+red That's a red blood cell. Look for a pink disc with a pale middle. Its thinner center helps explain the color, and it carries oxygen.
+white That's a white blood cell. Find the larger cell with a dark purple nucleus. This defender can surround and swallow germs.
+plate That's a platelet. Look for a tiny purple speck between the cells. Platelets gather at a cut and help plug the leak.
+!wall A stiff cell wall would make it hard for blood cells to squeeze through narrow vessels. Animal cells have no cell wall.
+!chl Chloroplasts help plants make sugar from sunlight. Human blood cells don't have them.
+
+[stoma]
+intro A leaf has tiny doors that can open and close. Can you figure out which cells hold the keys?
+pore That's the pore. Look for the narrow gap between two curved cells. Carbon dioxide goes in, and water vapor can escape.
+guard That's a guard cell. Find one of the two curved cells hugging the gap. Changes in water pressure help the pair open or close it.
+skin That's a leaf skin cell. The larger cells fit around the guard cells like puzzle pieces, forming a protective surface.
+!hair A root hair is a long extension that takes in water underground. Here we're looking at a leaf.
+!eye A compound eye detects light in animals. These openings let gases move through a leaf.
+
+[butterfly]
+intro A butterfly wing is covered with thousands of tiny scales. Imagine laying roof tiles small enough to fit on a wing.
+blade That's the blade. Find the broad, flat part of a scale. Overlapping blades help form the colored surface of the wing.
+ridge That's a ridge. Follow a fine raised line along the blade. In some butterflies, the pattern of ridges changes how light reflects.
+stalk That's the stalk. Look for the thin handle at the base of the blade. It fits into a socket in the wing.
+!barb A feather barb carries lots of smaller branches. These flattened scales belong to an insect.
+!joint A joint connects moving sections. This scale is a single piece with a narrow base.
+
+[fish]
+intro This fish scale keeps a record of growth. Start at its oldest point and see how the pattern spreads.
+focusPt That's the focus. Look near the middle, where the curved lines gather. This is where the scale began to grow.
+rings Those are growth ridges. Trace the curved lines around the focus. New ones form as the scale grows. A single line doesn't mean a whole year.
+rays That's a radial groove. Follow the line that cuts across the rings like a spoke on a wheel. It runs outward toward the edge.
+!nuc A nucleus belongs inside a cell. This whole scale is much larger than one cell.
+!joint A joint would separate segments that move against each other. These lines formed as the scale grew.
+
+[pollen]
+intro A sunflower pollen grain looks like a tiny sea urchin. How could a spiky coat help it hitch a ride?
+coat That's the outer wall. Trace the tough rim under the spikes. It protects the pollen grain during its journey.
+spike That's a spine. Find a sharp point sticking out from the grain. A rough surface helps pollen catch on a visiting insect.
+aperture That's an aperture. Look for a smooth opening in the coat. On a suitable flower, a pollen tube can grow out here.
+!cilia Cilia bend and beat. These projections are stiff parts of a pollen coat.
+!eye A compound eye belongs to an animal. This round shape is a pollen grain.
+
+[hydra]
+intro Is this a tiny tree? Watch out, it's a hunter. A freshwater hydra catches passing prey while hanging on by one end.
+tentacle That's a tentacle. Follow a long, thin arm at the top. Stinging cells here help catch tiny animals.
+column That's the body column. Find the thick tube below the arms. Inside is a cavity where food is digested.
+base That's the basal disc. Look for the flat pad at the narrow end. It helps the hydra stick to a surface.
+!hair A root hair absorbs water for a plant. A hydra is an animal, and its arms catch prey.
+!barbule A barbule is a branch on a feather. These flexible arms belong to a living animal.
+
+[diatom]
+intro Imagine living inside a glass box shaped like a boat. This tiny alga is a diatom. Its shell is made of silica.
+valve That's a valve. Trace the boat shaped face of the shell. It's one of two main halves that fit together like a box and lid.
+stripes Those are rows of pores. Find the fine stripes crossing the shell. The tiny openings let materials move between the cell and the water.
+slit That's the central slit. Trace the narrow line along the length of the shell. This kind of diatom uses it to glide along surfaces.
+!whip A flagellum would stick out into the water. This diatom can glide along a surface without one.
+!joint A joint would bend between separate sections. Here the markings form part of one rigid shell.
+
+[rotifer]
+intro Meet the rotifer, a pond animal with what look like spinning wheels on its head. Can you spot the trick?
+crown That's the crown. Look at the fringe around the head. Tiny beating hairs make it look like a turning wheel and sweep food toward the mouth.
+trunk That's the trunk. Find the plump middle behind the head. This part holds organs that digest the rotifer's food.
+foot That's the foot. Follow the tapering end down to two tiny toes. They can anchor the animal while it feeds.
+!paddle A swimming antenna is a long, branching arm on a water flea. This rotifer uses a fringe of tiny hairs.
+!barb A feather barb is a branching support. This specimen is a whole animal.
+
+[wing]
+intro A mosquito wing is thinner than a sheet of paper. How does it keep its shape while beating so fast?
+vein That's a wing vein. Follow one of the strong lines branching across the wing. It supports the thin surface like a rib in an umbrella.
+sheet That's the wing membrane. Find a clear panel stretched between two veins. It's the light surface that pushes against the air.
+fringe That's the wing fringe. Look for a row of narrow scales sticking out along the edge, like the tassels on a scarf.
+!mem A cell membrane surrounds one cell. This wing surface is much larger and supported by veins.
+!cilia Cilia are tiny moving hairs on cells. The fringe of a mosquito wing is made of scales.
+
+[hair]
+intro Imagine zooming in on one thick strand of hair. How many different layers can you spot from the outside in?
+cuticle That's the cuticle. Look for overlapping scales on the outside, like tiles on a roof. They protect the layers underneath.
+cortex That's the cortex. The broad band under the surface gives hair much of its strength and contains pigment that gives it color.
+medulla That's the medulla. Look for the narrow core running down the center. Some thick hairs have one, while fine hairs often don't.
+!hair A root hair is an extension of a plant cell. This strand is made of a tough protein called keratin.
+!joint A joint lets two separate sections bend. A strand of hair can bend along its length without joints.

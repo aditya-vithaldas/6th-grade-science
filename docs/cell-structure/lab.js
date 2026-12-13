@@ -18,7 +18,7 @@ function hasCoreSet(){return !scope&&type<7&&Object.keys(coords[type]).some(k=>!
 function round(r=mode){return [scope?'slide':hasCoreSet()&&!expanded?'core':'model',type,r].join('-')}
 $('level').onclick=()=>{expanded=!expanded;start(type,mode)}
 $('show').onclick=()=>{
- hide();chosen=hover='';revealed=!revealed
+ voiceGuide.stop();hide();chosen=hover='';revealed=!revealed
  if(revealed)showMarkers(true)
  updateStatus()
  if(!revealed&&solved.length===targetOrder.length)finish()
@@ -31,6 +31,7 @@ $('scope').onclick=()=>{if(!scope){scope=true;start(type,mode)}}
 $('model').onclick=()=>{if(scope){scope=false;start(type,mode)}}
 function showMarkers(show){
  markers=show
+ if(!show)voiceGuide.stop()
  $('markers').textContent=show?'Hide targets':'Show targets'
  $('wires').hidden=!show;$('wires').style.display=show?'':'none';$('pins').hidden=!show
 }
@@ -49,6 +50,7 @@ coords.push(...extraCoords)
 let W,H,size,zoom=1,spin=0,tilt=.57,ids,current,frame,settle,locations={},pins={},targetOrder
 const canvas=$('scene'),ctx=canvas.getContext('2d'),space=$('space')
 
+const voiceGuide=createVoiceGuide()
 function reset(){
  zoom=1;spin=0;tilt=.57;panX=panY=0
  $('focus').value=0;canvas.style.filter=''
@@ -151,6 +153,7 @@ function inspect(k){
  if(!parts[k]&&!extras[k])return
  const prefix=targetOrder.includes(k)?letter(k)+' · ':''
  note(prefix+entry(k)[0]+' '+colorKey(k),explanation(k),true)
+ voiceGuide.run([k])
 }
 function updateStatus(){
  let n=solved.length,total=targetOrder.length,forms=scope&&type===2||type===8
@@ -189,6 +192,7 @@ function updateStatus(){
  }
 }
 function start(i,m=0){
+ voiceGuide.stop()
  hide();chosen=hover=''
  type=i;mode=m;revealed=false
  let d=slides[i]
@@ -236,10 +240,11 @@ function note(title,message,good=false,ms=0){
  let el=$('note');clearTimeout(timer)
  el.className=good?'good':''
  el.innerHTML='<button class="close" aria-label="Close">'+ico('close',16)+'</button><strong>'+title+'</strong>'+message
- el.querySelector('.close').onclick=hide;el.hidden=false
+ el.querySelector('.close').onclick=()=>{hide();voiceGuide.stop()};el.hidden=false
  if(ms)timer=setTimeout(hide,ms)
 }
 function select(k){
+ voiceGuide.stop()
  if(revealed){inspect(k);return}
  hide();chosen=chosen===k?'':k
  if(solved.includes(k)){chosen='';inspect(k)}
@@ -249,6 +254,7 @@ function select(k){
 
 function begin(e,k){
  if(e.button!==0||drag||fingers.size||revealed||solved.includes(k))return
+ voiceGuide.stop()
  hide()
  drag={k,x:e.clientX,y:e.clientY,id:e.pointerId,el:e.currentTarget}
  e.currentTarget.setPointerCapture(e.pointerId)
@@ -285,13 +291,17 @@ function attempt(k){
  if(!chosen||revealed){inspect(k);return}
  hide()
  if(!targetOrder.includes(k)||k!==chosen){
-  note('Try again','That label does not match this target. You can try another location or choose another label.',false,2600)
+  const actual=(targetOrder.includes(k)?letter(k)+' · ':'')+entry(k)[0]
+  const target=targetOrder.includes(chosen)?'Find '+entry(chosen)[0]+' at '+letter(chosen)+'.':voiceGuide.lines()['!'+chosen]?.[2]
+  note('Not quite. '+actual,explanation(k)+' <b>'+target+'</b>',false,13000)
+  voiceGuide.feedback(k,chosen)
   return
  }
  solved.push(k);chosen='';save();updateStatus()
  let title='Well spotted! '+letter(k)+' · '+entry(k)[0]
  if(solved.length===targetOrder.length)finish(title,explanation(k))
  else note(title,explanation(k),true,11500)
+ voiceGuide.feedback(k,k,solved.length===targetOrder.length)
  drawLines()
 }
 function drawLines(){
@@ -315,7 +325,7 @@ $('hint').onclick=()=>{
  note('Hint · '+entry(chosen)[mode],clue,true)
 }
 
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){hide();chosen='';updateStatus()}})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){voiceGuide.stop();hide();chosen='';updateStatus()}})
 const params=new URLSearchParams(location.search)
 const selected=slugs.indexOf(params.get('specimen'))
 scope=params.get('view')!=='model'

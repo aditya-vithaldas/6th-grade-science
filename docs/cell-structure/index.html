@@ -70,6 +70,14 @@ body.model canvas{filter:saturate(.6) contrast(.96)}body.model #items{gap:7px}bo
 @media(max-width:1050px){#more{font-size:14px}nav button{padding:7px;font-size:13px}.tools button{padding:6px 9px}}
 @media(max-width:900px){nav{display:grid;grid-template-columns:repeat(3,1fr)}#picker{display:contents}nav button,#more{width:100%;height:38px;min-height:38px;min-width:0;font-size:13px;padding:4px}}
 @media(max-width:600px){.tools{flex-direction:column-reverse;gap:4px}.tools button,#markers{font-size:13px;min-height:30px;padding:4px 8px}#more,nav button{font-size:clamp(10px,3vw,13px)}#more{padding:0}.item.answer small{font-size:13px}}
+#narrator{border-top:1px solid #e0e9e6;background:#f7faf9;padding:9px 20px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#narrator button{min-height:34px;padding:5px 10px;color:#0d6053;font-size:14px;background:white}
+#narrator #listen{background:#e2f1eb;border-color:#c3dfd6}
+#narrator #sound{margin-left:auto;background:none;border:0}
+#narrator #sound[aria-pressed=false]{color:#6b7074}
+#caption{flex-basis:100%;font-size:15px;line-height:1.45;color:#163f42;padding:2px 2px 4px}
+.pin.listening{background:#904303;box-shadow:0 0 0 4px #ffcf69,0 0 0 7px #fff9}
+@media(max-width:760px){#narrator{padding:6px 10px;gap:4px}#narrator button{font-size:13px;padding:5px 7px;gap:4px}#caption{font-size:13px}}
 </style></head>
 <body><header><div class="wrap"><div class="brand"><a class="menu" href="../" aria-label="Main menu"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg>Menu</a><small>Cell Structure</small></div>
 <div class="actions"><div class="switch"><button id="scope" aria-pressed="true">Microscope</button><button id="model" aria-pressed="false">3D model</button></div><button id="help" aria-label="How to use the lab" title="How to use the lab">?</button></div></div></header>
@@ -80,15 +88,25 @@ body.model canvas{filter:saturate(.6) contrast(.96)}body.model #items{gap:7px}bo
 <div id="foot"><div class="row"><button id="hint">Hint</button><button id="replay">Start again</button></div><a id="mobileLink" style="display:none" target="_blank" rel="noopener noreferrer">Compare with a real specimen</a></div>
 </aside>
 <section id="stage"><div class="bar"><div><h1 id="title"></h1><p class="meta" id="meta"></p></div><div class="tools"><button id="markers">Hide targets</button><button id="show">Show all</button></div></div>
+<div id="narrator" role="group" aria-label="Audio guide">
+<button id="listen">Listen to tour</button>
+<button id="backVoice" hidden aria-label="Previous or repeat" title="Previous or repeat">↶</button>
+<button id="nextVoice" hidden aria-label="Next part" title="Next part">→</button>
+<button id="stopVoice" hidden aria-label="Stop audio" title="Stop audio">■</button>
+<button id="sound" aria-label="Spoken feedback">Sound on</button>
+<p id="caption" hidden></p>
+</div>
 <div id="space"><canvas id="scene" tabindex="0" aria-label="Specimen viewer"></canvas><svg id="wires" aria-hidden="true"></svg><div id="pins"></div></div>
 <footer><label id="focusRow">Focus<input id="focus" type="range" min="-10" max="10" value="0" aria-label="Fine focus"></label><span id="rotate" hidden>Drag to rotate</span><a id="original" target="_blank" rel="noopener noreferrer">Compare with a real specimen</a><div class="actions"><button id="minus" aria-label="Zoom out"></button><span id="zoom">100%</span><button id="plus" aria-label="Zoom in"></button><button id="reset" title="Reset view" aria-label="Reset view"></button></div></footer>
 <div id="note" role="status" aria-live="polite" hidden></div></section></main></div>
-<dialog id="guide"><button class="close" aria-label="Close"></button><h2>Using the lab</h2><p><b>Microscope</b> shows a simulated field of view. Select “Hide targets” to study the slide first. Adjust focus and zoom, then drag the slide to look around.</p><p>Tap a structure or a letter to see what it is. <b>Show all</b> opens a colour key with names and functions. Hide the answers to continue with the same score.</p><p>Drag a label to a letter, or tap a label and then its target. Two choices on each slide are extra. Use <b>Hint</b> for a clue. Select a matched label to reread the explanation.</p><p>Choose <b>Functions</b> to match each job. Compare shapes on the bacteria slide and crystal features in salt. You can also use Tab and Enter to make a match.</p><p><b>3D model</b> shows a simplified, colour-coded view. On cell models, start with the class parts or select all parts for a longer exercise. Drag to turn it. The model includes details that classroom microscopes cannot resolve. Scale and color are illustrative.</p><p>Real specimen links open reference photos on Wikimedia Commons and require internet access.</p><button class="primary" id="resume">Back to the lab</button></dialog>
+<dialog id="guide"><button class="close" aria-label="Close"></button><h2>Using the lab</h2><p>Select <b>Listen to tour</b> for a guided visit. The highlighted letter follows the voice. Tap a part to hear just that clue. Turn sound off for quiet practice.</p><p><b>Microscope</b> shows a simulated field of view. Select “Hide targets” to study the slide first. Adjust focus and zoom, then drag the slide to look around.</p><p>Tap a structure or a letter to see what it is. <b>Show all</b> opens a colour key with names and functions. Hide the answers to continue with the same score.</p><p>Drag a label to a letter, or tap a label and then its target. Two choices on each slide are extra. Use <b>Hint</b> for a clue. Select a matched label to reread the explanation.</p><p>Choose <b>Functions</b> to match each job. Compare shapes on the bacteria slide and crystal features in salt. You can also use Tab and Enter to make a match.</p><p><b>3D model</b> shows a simplified, colour-coded view. On cell models, start with the class parts or select all parts for a longer exercise. Drag to turn it. The model includes details that classroom microscopes cannot resolve. Scale and color are illustrative.</p><p>Real specimen links open reference photos on Wikimedia Commons and require internet access.</p><button class="primary" id="resume">Back to the lab</button></dialog>
 
 <script src="model.js?v=15"></script>
 <script src="lessons.js?v=15"></script>
 <script src="masks.js?v=15"></script>
 <script src="slides.js?v=15"></script>
 <script src="specimens.js?v=15"></script>
-<script src="lab.js?v=15"></script>
+<script src="narration.js?v=16"></script>
+<script src="voice.js?v=16"></script>
+<script src="lab.js?v=16"></script>
 </body></html>

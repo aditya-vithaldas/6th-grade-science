@@ -23,6 +23,12 @@ class Element{
 for(let m of markup.split('<script>')[0].matchAll(/id="(.*?)"/g))new Element().id=m[1]
 const document={getElementById:id=>nodes[id],createElement:()=>new Element(),body:new Element(),addEventListener(){}},window=new Element(),devicePixelRatio=1,ResizeObserver=class{observe(){}},matchMedia=()=>({matches:true}),localStorage={getItem(){},setItem(){}}
 class Image{naturalWidth=1600}
+window.AudioContext=class{
+ constructor(){this.state='running'}
+ decodeAudioData(){return {}}
+ createBufferSource(){return {connect(){},start(){},stop(){}}}
+}
+const fetch=async()=>({ok:true,arrayBuffer(){return []}})
 const location={search:process.argv[2]||''}
 const script='(function(){'+Array.from(markup.matchAll(/<script src="([^"]+)"/g),m=>fs.readFileSync('docs/cell-structure/'+m[1].split('?')[0],'utf8')).join('\n')+'})();'
 eval(script.slice(0,script.lastIndexOf('})();'))+`
@@ -41,6 +47,10 @@ for(let level of [0,1,2])for(let i of specimenOrder)for(let r=0;r<2;r++){
  space.clientWidth=r?365:850;space.clientHeight=r?280:520
  start(i,r)
  assert.equal(order.length,targetOrder.length+(scope?2:0))
+ for(let k of order)assert(voiceGuide.lines()[targetOrder.includes(k)?k:'!'+k],'Missing spoken clue '+i+' '+k)
+ $('listen').onclick();assert($('caption').textContent.includes(voiceGuide.lines().intro[2]))
+ $('nextVoice').onclick();assert($('caption').textContent.includes(' · '))
+ $('stopVoice').onclick();assert($('caption').hidden)
  assert.equal(solved.length,0)
  if(scope)for(let k of inspectOnly[i]||[]){
   let at=hitMap.indexOf(String.fromCharCode(targetOrder.length+1+inspectOnly[i].indexOf(k)))
