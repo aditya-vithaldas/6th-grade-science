@@ -109,6 +109,25 @@ for(let level of [0,1,2])for(let i of specimenOrder)for(let r=0;r<2;r++){
 scope=true;start(0);assert.equal(solved.length,3)
 $('replay').onclick();assert.equal(solved.length,0)
 $('hint').onclick();assert.equal(chosen,'');assert.equal(solved.length,0)
+$('quizButton').onclick()
+let q=game['quiz-'+round(0)]
+assert.equal(q.queue.length,6)
+let original=q.queue[0]
+$('later').onclick();assert.equal(q.queue[3],original)
+let missed=q.queue[0]
+attempt(targetOrder.find(k=>k!==missed.key))
+assert.equal(q.queue[3],missed);assert.equal(q.first,0)
+attempt(missed.key);assert.equal(q.learned,0)
+for(let j=0;j<3;j++){$('quizNext').onclick();attempt(q.queue[0].key)}
+$('quizNext').onclick();assert.equal(q.queue[0],missed)
+assert.equal($('quizFeedback').textContent,'')
+assert.equal(q.first,3);assert.equal(q.learned,3)
+$('quizBack').onclick();assert.equal($('quizButton').textContent,'Resume quiz')
+$('quizButton').onclick()
+while(q.queue.length){attempt(q.queue[0].key);$('quizNext').onclick()}
+assert.equal(q.first,5);assert.equal(q.learned,6)
+$('fresh').onclick();assert.equal(game['quiz-'+round(0)].learned,0)
+$('quizBack').onclick();assert.equal(solved.length,0)
 console.log(matches+' matches, '+more+' extra labels, reset and hints passed')
 hide()
 })();`)

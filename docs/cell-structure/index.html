@@ -78,11 +78,37 @@ body.model canvas{filter:saturate(.6) contrast(.96)}body.model #items{gap:7px}bo
 #caption{flex-basis:100%;font-size:15px;line-height:1.45;color:#163f42;padding:2px 2px 4px}
 .pin.listening{background:#904303;box-shadow:0 0 0 4px #ffcf69,0 0 0 7px #fff9}
 @media(max-width:760px){#narrator{padding:6px 10px;gap:4px}#narrator button{font-size:13px;padding:5px 7px;gap:4px}#caption{font-size:13px}}
+.quizStrip{display:flex;align-items:center;gap:20px;justify-content:space-between;margin:12px 0}
+.quizActions,#quizChoices{display:flex;gap:7px;flex-wrap:wrap}
+.quizStrip .quizActions{flex-shrink:0}
+nav{padding:0 0 14px}
+#quizButton,#quizNext,#again{background:#145a50;color:white;border:1px solid #145a50}
+#quizTop{flex:1;order:-1}#quizStep{font-size:14px;color:#51666b}
+#quizTop h2{font-size:20px;line-height:1.35}
+#score{font-size:15px;white-space:pre-wrap;color:var(--teal)}
+.meter{height:4px;background:#d8e6e2;margin:7px 0;border-radius:4px}
+#quizBar{height:100%;background:var(--teal)}
+.quizzing nav,.quizzing header .switch,.quizzing #markers{display:none}
+#quizPanel p{margin:12px 0;color:#435b5e;line-height:1.55}
+#quizChoices button{min-width:43px;min-height:44px;font-weight:650;font-size:17px}
+#quizPanel #quizFeedback:not(:empty){border-left:3px solid #23705d;background:#f0f7f5;padding:12px}
+#quizBack{border:0;text-decoration:underline;color:var(--teal);margin-top:auto;padding-top:22px}
+.pin.correct{background:#11604e;box-shadow:0 0 0 5px #63d8b5}.pin.incorrect{background:#96341c;box-shadow:0 0 0 4px #f4a987}
+@media(min-width:901px){.quizStrip:has(#quizTop[hidden]){float:right;margin:14px 0 14px 12px}.quizStrip:has(#quizTop[hidden])+nav{padding:10px 0 14px}main{clear:both}nav button{font-size:clamp(13px,1.1vw,16px);padding-inline:7px}}
+@media(max-width:1100px){.quizStrip:has(#quizTop[hidden]){float:none;margin:10px 0}.quizStrip:has(#quizTop[hidden])+nav{padding-top:0}}
+@media(max-width:760px){.quizStrip{flex-wrap:wrap;gap:7px;margin:6px 0}.quizStrip button{font-size:13px;min-height:30px;padding:4px 10px}#quizTop{order:1;flex-basis:100%}#quizTop h2{font-size:17px}#score,#quizStep{font-size:12px}.quizzing #quizPanel h2,.quizzing #quizPanel>p:first-of-type{display:none}#quizBack{padding-top:10px}#quizPanel p{margin:6px 0;font-size:14px}}
 </style></head>
 <body><header><div class="wrap"><div class="brand"><a class="menu" href="../" aria-label="Main menu"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg>Menu</a><small>Cell Structure</small></div>
 <div class="actions"><div class="switch"><button id="scope" aria-pressed="true">Microscope</button><button id="model" aria-pressed="false">3D model</button></div><button id="help" aria-label="How to use the lab" title="How to use the lab">?</button></div></div></header>
-<div class="wrap"><nav aria-label="Choose a specimen"><div id="picker"></div><select id="more" aria-label="Explore ten more specimens"><option disabled value="">10 more specimens</option></select></nav><main>
-<aside><div class="row"><h2 id="task">Identify structures</h2><span id="progress"></span></div><div class="track"><div id="bar"></div></div>
+<div class="wrap"><div class="quizStrip">
+<div class="quizActions"><button id="quizButton">Start quiz</button><button id="fresh" title="Clear the current exercise or quiz and start over">↻ Reset</button></div>
+<div id="quizTop" hidden><div class="row"><b id="score"></b><span id="quizStep"></span></div><div class="meter"><div id="quizBar"></div></div><h2 id="question" aria-live="polite"></h2></div>
+</div><nav aria-label="Choose a specimen"><div id="picker"></div><select id="more" aria-label="Explore ten more specimens"><option disabled value="">10 more specimens</option></select></nav><main>
+<aside id="quizPanel" hidden><h2>Choose a target</h2><p>Tap the part in the picture or select its letter. Missed questions return for another try.</p>
+<div id="quizChoices"></div><p id="quizFeedback" role="status"></p>
+<div class="quizActions"><button id="later">Ask later</button><button id="giveUp">Show answer</button><button id="quizNext" hidden>Next question</button><button id="again" hidden>Play again</button></div>
+<button id="quizBack">Back to practice</button></aside>
+<aside id="practice"><div class="row"><h2 id="task">Identify structures</h2><span id="progress"></span></div><div class="track"><div id="bar"></div></div>
 <div class="switch" id="tabs"><button id="names">Parts</button><button id="roles">Functions</button></div>
 <button id="level" hidden></button><p id="instruction"></p><div id="items"></div>
 <div id="foot"><div class="row"><button id="hint">Hint</button><button id="replay">Start again</button></div><a id="mobileLink" style="display:none" target="_blank" rel="noopener noreferrer">Compare with a real specimen</a></div>
@@ -108,5 +134,6 @@ body.model canvas{filter:saturate(.6) contrast(.96)}body.model #items{gap:7px}bo
 <script src="specimens.js?v=15"></script>
 <script src="narration.js?v=16"></script>
 <script src="voice.js?v=16"></script>
-<script src="lab.js?v=16"></script>
+<script src="quiz.js?v=17"></script>
+<script src="lab.js?v=17"></script>
 </body></html>

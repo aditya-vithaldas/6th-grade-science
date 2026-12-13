@@ -50,7 +50,7 @@ coords.push(...extraCoords)
 let W,H,size,zoom=1,spin=0,tilt=.57,ids,current,frame,settle,locations={},pins={},targetOrder
 const canvas=$('scene'),ctx=canvas.getContext('2d'),space=$('space')
 
-const voiceGuide=createVoiceGuide()
+const voiceGuide=createVoiceGuide(),quiz=createQuiz()
 function reset(){
  zoom=1;spin=0;tilt=.57;panX=panY=0
  $('focus').value=0;canvas.style.filter=''
@@ -224,7 +224,7 @@ function start(i,m=0){
  for(let k of targetOrder){
   let el=pins[k]=document.createElement('button');el.onclick=()=>attempt(k);$('pins').append(el)
  }
- updateStatus();showMarkers(true);reset()
+ quiz.ready();updateStatus();showMarkers(true);reset()
  if(targetOrder.length===solved.length)finish()
 }
 specimenOrder.forEach((i,j)=>{
@@ -288,6 +288,7 @@ function release(e){
 window.addEventListener('pointerup',release);window.addEventListener('pointercancel',release)
 
 function attempt(k){
+ if(quiz.active()){quiz.answer(k);return}
  if(!chosen||revealed){inspect(k);return}
  hide()
  if(!targetOrder.includes(k)||k!==chosen){
@@ -325,7 +326,7 @@ $('hint').onclick=()=>{
  note('Hint · '+entry(chosen)[mode],clue,true)
 }
 
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){voiceGuide.stop();hide();chosen='';updateStatus()}})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){voiceGuide.stop();hide();chosen='';if(!quiz.active())updateStatus()}})
 const params=new URLSearchParams(location.search)
 const selected=slugs.indexOf(params.get('specimen'))
 scope=params.get('view')!=='model'
